@@ -227,7 +227,7 @@ const STCOL={Idea:"--st-idea",Planned:"--st-plan",Cutting:"--st-sew",Sewing:"--s
 const KINDS=["Inspiration","Pattern idea","Make idea","Alteration idea"];
 const ALT_STATUSES=["To do","Planned","In progress","Done","Gave up"];
 const ALTCOL={"To do":"--st-idea",Planned:"--st-plan","In progress":"--st-sew",Done:"--st-done","Gave up":"--st-off"};
-const TIP_CATS=["Hems","Waistbands","Corners & points","Seams & seam finishes","Necklines & facings","Binding & bias","Collars","Zips","Buttons & buttonholes","Pockets","Sleeves & cuffs","Darts, pleats & gathers","Plackets & vents","Linings","Interfacing","Knits & stretch","Pressing","Cutting & marking","Embroidery","Alterations","Pattern making","Bags & straps","Machines & overlocker","Other","To sort"];
+const TIP_CATS=[...["Hems","Waistbands","Corners & points","Seams & seam finishes","Necklines & facings","Binding & bias","Collars","Zips","Buttons & buttonholes","Pockets","Sleeves & cuffs","Darts, pleats & gathers","Plackets & vents","Linings","Interfacing","Knits & stretch","Pressing","Cutting & marking","Embroidery","Alterations","Pattern making","Bags & straps","Machines & overlocker","Shoulders","Crotch"].sort((a,b)=>a.localeCompare(b)),"Other","To sort"];
 const BODY_AREAS=["Neck & neckline","Shoulders","Upper chest","Bust","Back","Armhole & underarm","Sleeves & arms","Waist","Tummy","Hips","Seat","Crotch & rise","Thighs","Knees & calves","Length & proportion","Overall"];
 const FIT_GARMENTS=["All garments","Tops & blouses","Shirts","Knit tops & tees","Dresses","Skirts","Pants & shorts","Jeans","Jackets & coats","Jumpsuits","Swim & lingerie"];
 const MKINDS=["Sewing machine","Overlocker","Coverstitch","Embroidery","Other"];
@@ -669,6 +669,7 @@ function detail(col,id){const x=byId(col,id);if(!x)return;const sch=SCHEMA[col];
   ${tagsOf(x).length?`<div class="row">${tagsOf(x).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`:""}
   ${extra}
   <div class="row"><button class="btn primary" data-act="edit" data-col="${col}" data-id="${x.id}">Edit</button>
+  ${["tips","fitting","inspo"].includes(col)?`<button class="btn" data-act="move" data-col="${col}" data-id="${x.id}">Move</button>`:""}
   ${col==="inspo"?`<button class="btn" data-act="makefrom" data-id="${x.id}">Start a make from this</button>`:""}
   ${col==="patterns"?`<button class="btn" data-act="makefrompat" data-id="${x.id}">Start a make</button>`:""}
   ${col==="makes"?`<button class="btn" data-act="dupe" data-id="${x.id}">Make it again</button>`:""}</div>
@@ -859,6 +860,20 @@ async function trySave(){const t=S.tryS;if(!t.src)return toast("Choose a fabric 
     await S.db.collection("inspo").doc(id).set({kind:"Make idea",title:`${t.name||"Fabric"}: ${g.toLowerCase()} preview`,photos:[{id:up.id}],notes:`Fabric preview: ${t.g}, print shown at about ${t.cm} cm across${+t.rot?`, turned ${t.rot}°`:""}.`,tags:"fabric preview",createdAt:now,updatedAt:now});
     closeSheet();toast("Saved to inspo");detail("inspo",id)}catch(e){toast("Couldn't save the preview")}}
 
+const MOVEKEY={tips:"category",fitting:"area",inspo:"kind"};
+const MOVEOPTS=()=>[["tips","Sewing tips",TIP_CATS],["fitting","Fitting (by body area)",BODY_AREAS],["inspo","Inspo",KINDS]];
+function moveSheet(col,id){const x=byId(col,id);if(!x)return;const cur=x[MOVEKEY[col]];
+  openSheet(`<div class="bar"><h2>Move “${esc(title(col,x))}”</h2><button class="btn small" data-act="close">Close</button></div>
+  <div class="stack">${MOVEOPTS().map(([c,h,opts])=>`<section class="stack" style="gap:6px"><h3>${h}</h3><div class="row" style="flex-wrap:wrap;gap:6px">${opts.map(o=>{const here=c===col&&o===cur;return `<button class="chip" aria-pressed="${here}" ${here?"disabled":""} data-act="moveto" data-col="${col}" data-id="${id}" data-to="${c}" data-v="${esc(o)}">${esc(o)}</button>`}).join("")}</div></section>`).join("")}</div>`)}
+async function moveTo(col,id,to,v){if(!S.db)return toast("Can't save: not signed in");const x=byId(col,id);if(!x)return;
+  const o=JSON.parse(JSON.stringify(x));delete o.id;o.updatedAt=Date.now();
+  try{if(to===col){o[MOVEKEY[col]]=v;await S.db.collection(col).doc(id).set(o)}
+   else{delete o[MOVEKEY[col]];o[MOVEKEY[to]]=v;
+    if(col==="fitting"&&to!=="fitting"){const st=[o.fix,o.garmentFix].filter(Boolean).join("\n");if(st&&!o.steps)o.steps=st;if(o.symptom)o.notes=["Fit issue: "+o.symptom,o.notes].filter(Boolean).join("\n\n");["fix","garmentFix","symptom","cause","worked","garmentGroup"].forEach(k=>delete o[k])}
+    if(to==="fitting"){if(o.steps&&!o.fix){o.fix=o.steps;delete o.steps}if(!o.garmentGroup)o.garmentGroup="All garments";if(!o.worked)o.worked="Not tried yet";delete o.settings;delete o.rating}
+    if(to==="inspo"){if(o.steps){o.notes=[o.notes,"Steps:\n"+o.steps].filter(Boolean).join("\n\n");delete o.steps}if(o.source){o.notes=["From "+o.source,o.notes].filter(Boolean).join("\n\n");delete o.source}delete o.settings;delete o.rating}
+    await S.db.collection(to).doc(id).set(o);await S.db.collection(col).doc(id).delete()}
+   closeSheet();toast("Moved to "+v);setTimeout(()=>detail(to,id),150)}catch(e){toast("Couldn't move it. Try again.")}}
 function bulkSheet(){openSheet(`<div class="bar"><h2>Paste a pattern list</h2><button class="btn small" data-act="close">Close</button></div>
   <div class="stack"><p class="muted" style="margin:0">One pattern per line. Use <b>Designer: Pattern name</b>, just the name, or paste Threadloop pattern links. You can fill in the details later.</p>
   <form onsubmit="return false"><textarea id="bulkIn" style="width:100%;min-height:220px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--surface)" placeholder="Closet Core: Pietra Pants&#10;Helen's Closet: Blanca Flight Suit&#10;https://threadloop.app/patterns/…"></textarea></form>
@@ -931,6 +946,8 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-act]
   if(a==="makefrompat"){const x=byId("patterns",b.dataset.id);return editForm("makes",null,{title:x.name,status:"Planned",garment:x.garment,patternId:x.id,size:x.mySize,fit:x.adjustments})}
   if(a==="dupe"){const x=byId("makes",b.dataset.id);const c=JSON.parse(JSON.stringify(x));["id","photos","rating","again","started","finished","cost","createdAt","updatedAt","fabricId"].forEach(k=>delete c[k]);c.status="Planned";c.title=x.title+" (again)";c.fit=[x.fit,x.nextTime&&("Last time noted: "+x.nextTime)].filter(Boolean).join("\n\n");return editForm("makes",null,c)}
   if(a==="bulk")return bulkSheet();
+  if(a==="move")return moveSheet(b.dataset.col,b.dataset.id);
+  if(a==="moveto")return moveTo(b.dataset.col,b.dataset.id,b.dataset.to,b.dataset.v);
   if(a==="tryon")return tryonSheet(b.dataset.id);
   if(a==="trysave")return trySave();
   if(a==="bulkgo")return bulkGo();
