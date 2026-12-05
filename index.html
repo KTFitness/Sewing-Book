@@ -543,17 +543,17 @@ function card(col,x){const p=firstPhoto(x);let sub="";
 const LISTCONF={
  alterations:{h:"Alterations",chips:["All",...ALT_STATUSES],chipKey:"status",def:"To do",layout:"list",empty:"Log each alteration with the before and after, what you changed, and the machine settings you used."},
  makes:{h:"Makes",chips:["All",...STATUSES],chipKey:"status",layout:"list",empty:"Log each garment with its fabric, needles and settings so the next one is easier."},
- inspo:{h:"Inspo board",chips:["All",...KINDS],chipKey:"kind",layout:"masonry",empty:"Screenshots, photos, video tips and links all live here. Tag them by garment and fabric so they turn up later."},
+ inspo:{h:"Inspo board",chips:[...KINDS],chipKey:"kind",def:"Inspiration",layout:"masonry",empty:"Screenshots, photos, video tips and links all live here. Tag them by garment and fabric so they turn up later."},
  patterns:{h:"Patterns",chips:["All","Owned","Wishlist","Free","Made","Self-drafted","Traced / adapted"],chipKey:"status",layout:"grid",empty:"Add the patterns you own, or paste a list from Threadloop to bring them in at once."},
  notions:{h:"Notions",chips:["All",...NOTION_CATS],chipKey:"category",layout:"list",empty:"Zips, elastic, interfacing, buttons, thread. Log them here and link them to makes."},
  fabrics:{h:"Fabric stash",chips:["In stash","Used up","All"],chipKey:"archived",layout:"grid",empty:"Photograph and log each fabric: type, fibre, length and width. Makes can then pull its details in."}
 };
-function listView(col){const c=LISTCONF[col];const chip=S.filters[col+"Chip"]||c.chips[0];const q=norm(S.filters[col+"Q"]);
+function listView(col){const c=LISTCONF[col];const chip=c.chips.includes(S.filters[col+"Chip"])?S.filters[col+"Chip"]:c.chips[0];const q=norm(S.filters[col+"Q"]);
   let items=col==="patterns"?[...S.patterns].sort((a,b)=>(b.updatedAt||b.createdAt||0)-(a.updatedAt||a.createdAt||0)).concat(tlFree().map(tlAsPattern)):[...S[col]].sort((a,b)=>(b.updatedAt||b.createdAt||0)-(a.updatedAt||a.createdAt||0));
   if(col==="fabrics"){if(chip==="In stash")items=items.filter(x=>x.archived!=="Yes");else if(chip==="Used up")items=items.filter(x=>x.archived==="Yes")}
   else if(col==="patterns"&&chip==="Free")items=items.filter(x=>x.free||/(^|,)\s*free\s*(,|$)/i.test(x.tags||""));
   else if(col==="patterns"&&chip==="Made"){const made=new Set(S.makes.map(m=>m.patternId));items=items.filter(x=>made.has(x.id))}
-  else if(chip!=="All")items=items.filter(x=>(x[c.chipKey]||c.def||(col==="makes"?"Idea":""))===chip);
+  else if(chip!=="All"&&!(col==="inspo"&&q))items=items.filter(x=>(x[c.chipKey]||c.def||(col==="makes"?"Idea":""))===chip);
   const gF=S.filters[col+"G"]||"";if(gF)items=items.filter(x=>norm(x.garment)===norm(gF));
   const fF=col==="patterns"?S.filters.patFab||"":"";if(fF)items=items.filter(x=>{const tg=x.fab||((x.tlSlug&&(S.tl.find(z=>z.s===x.tlSlug)||{}).tg)||{}).f||[];return tg.includes(fF)||norm(x.suggested).includes(norm(fF))});
   if(q){const words=q.split(/\s+/).filter(Boolean);items=items.filter(x=>{const tlx=x.tlSlug&&S.tl.find(z=>z.s===x.tlSlug);const hay=norm([x.name,x.title,x.designer,x.garment,x.types,x.fabricType,x.notes,x.tags,x.kind,x.category,x.colour,x.fibre,x.suggested,x.tltags,tlx&&tlx.tagText,x.source,x.brand,x.problem,x.altTypes,x.plan,x.construction].join(" "));return words.every(w=>hay.includes(w))})}
