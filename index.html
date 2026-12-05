@@ -416,7 +416,7 @@ async function resolvePat(label){label=String(label||"").trim();if(!label)return
 const costTotal=m=>(m.costs||[]).reduce((t,c)=>t+money(c.amount),0)||money(m.cost);
 const SET_FIELDS=[["usedFor","Used for","e.g. Side seams, hems"],["needle","Needle","e.g. Jersey 80/12"],["thread","Thread",""],["stitch","Stitch",""],["length","Length",""],["width","Width",""],["tension","Tension",""],["diff","Diff. feed",""],["foot","Foot",""],["notes","Notes",""]];
 
-const S={alterations:[],tips:[],fitting:[],makes:[],inspo:[],patterns:[],fabrics:[],machines:[],notions:[],tl:[],tlMeta:null,show:{},settings:{},ready:false,db:null,assets:null,downloads:null,filters:{}};
+const S={alterations:[],tips:[],fitting:[],makes:[],inspo:[],patterns:[],fabrics:[],machines:[],notions:[],tl:[],tlMeta:null,show:{},settings:{},ready:false,db:undefined,assets:null,downloads:null,filters:{}};
 const $=(s,el=document)=>el.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=v=>String(v||"").trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
