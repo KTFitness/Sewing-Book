@@ -7590,6 +7590,39 @@
    "createdAt": 1794999999993,
    "updatedAt": 1794999999993,
    "free": true
+  },
+  {
+   "id": "pat-costa-tote",
+   "name": "Costa Tote",
+   "designer": "Helen's Closet Patterns",
+   "garment": "Bag / accessory",
+   "status": "Owned",
+   "format": "PDF",
+   "sizeRange": "One size; View A (asymmetric 4-section pocket), View B (plain tote)",
+   "suggested": "Cotton broadcloth, Denim, Cotton twill, Canvas; lining in Quilting cotton or Cotton lawn",
+   "yardage": "All one fabric: 1.8 m (View A), 1.3 m (View B). Split: body and straps 0.8 m, lining 0.5 m, pocket 0.5 m",
+   "link": "https://helensclosetpatterns.com/products/costa-tote-free",
+   "free": true,
+   "notes": "Beginner. Lined and fully reversible, good scrap-buster. Thread is the only notion. Free with sign-up to the Helen's Closet newsletter. Files: A4/Letter, A0 copy-shop and instruction booklet. Finished size isn't listed.\n\n[Web source] Details taken from the designer's page on 11 Dec 2026.",
+   "tags": "tote, reversible, lined, beginner, free",
+   "createdAt": 1795100000000,
+   "updatedAt": 1795100000000
+  },
+  {
+   "id": "pat-brise-dress",
+   "name": "Brise Knit Dress",
+   "designer": "Core Fabrics",
+   "garment": "Dress",
+   "status": "Owned",
+   "format": "PDF",
+   "sizeRange": "XXS–6X (XXS–XL drafted for B cup, 1X–6X for D cup)",
+   "suggested": "Jersey, Viscose jersey, Bamboo jersey, Cotton spandex jersey (midweight, 50%+ cross stretch, good recovery)",
+   "link": "https://corefabricstore.com/blogs/tips-and-resources/free-brise-knit-dress",
+   "free": true,
+   "notes": "Short-sleeve knit dress with a left-side tie front (one-piece front waist tie). Two lengths: midi with side slits, or mid-thigh. Negative ease, meant to be worn tied. Avoid strong directional prints like stripes. Can be sewn on a regular machine with zigzag or lightning stitch and a twin needle for hems. Free photo and video sewalong, plus guides for grading between sizes, a sleeveless version and an FBA. Fabric amounts are in a chart image on the page, so I couldn't copy them.\n\n[Web source] Details taken from the designer's page on 11 Dec 2026.",
+   "tags": "knit, tie front, wrap look, midi, side slits, free",
+   "createdAt": 1795099999999,
+   "updatedAt": 1795099999999
   }
  ]
 }
