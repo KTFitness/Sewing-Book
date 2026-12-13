@@ -9563,6 +9563,33 @@
      "id": "https://s3.membervaultcdn.com/sewingandthecity/7_Membervault-Covers.png"
     }
    ]
+  },
+  {
+   "id": "pat-lutterloh-system",
+   "name": "Lutterloh System: pattern book (280 patterns)",
+   "designer": "Lutterloh",
+   "garment": "Other",
+   "status": "Owned",
+   "format": "Book",
+   "where": "Lutterloh binder at home",
+   "link": "https://en.wikipedia.org/wiki/Lutterloh_(sewing)",
+   "notes": "Bought August 2026. The main book holds 280 patterns, made up of 7 supplements of 40 designs each.\n\nWhich supplements are in your book: look at the photo pages of patterns 1, 41, 81, 121, 161, 201 and 241. Under each is a Reg. No. Ignore the first 0; the next three digits are the supplement number and the last two the month (02 Feb, 05 May, 08 Aug, 11 Nov).\n\n[inference] Bought in August 2026, the book probably holds the seven supplements before 342 (around 335 to 341, late 2024 to May 2026). Check the Reg. Nos to be sure, then edit this note.\n\n[Web source] Supplement dating from retailer listings (Supplement 332 = Spring 2024, 333 = Summer 2024) and the Lutterloh article on Wikipedia, checked 13 Dec 2026.",
+   "tags": "Lutterloh, Golden Rule, pattern system, 280 patterns",
+   "createdAt": 1796100000000,
+   "updatedAt": 1796100000000
+  },
+  {
+   "id": "pat-lutterloh-342",
+   "name": "Lutterloh Supplement 342",
+   "designer": "Lutterloh",
+   "garment": "Other",
+   "status": "Owned",
+   "format": "Magazine",
+   "where": "With the Lutterloh binder",
+   "notes": "A seasonal supplement of 40 designs, drafted with the Lutterloh system.\n\n[inference] Counting four supplements a year from 332 (Spring 2024), 342 would be the August 2026 (autumn) issue. The Reg. No on its first pattern page will confirm it.\n\n[Web source] Supplement dating from retailer listings (Supplement 332 = Spring 2024, 333 = Summer 2024) and the Lutterloh article on Wikipedia, checked 13 Dec 2026.",
+   "tags": "Lutterloh, supplement, 40 patterns",
+   "createdAt": 1796099999999,
+   "updatedAt": 1796099999999
   }
  ],
  "todos": [
