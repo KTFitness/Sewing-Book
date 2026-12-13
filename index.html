@@ -137,6 +137,7 @@ nav.tabs .in{display:grid;grid-template-columns:repeat(7,1fr);max-width:900px;ma
 nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 9px;text-decoration:none;color:var(--muted);font-size:10.5px;font-weight:600;min-width:0;white-space:nowrap}
 nav.tabs a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs a[aria-current="page"]{color:var(--mat)}
+form.meas{display:grid!important;grid-template-columns:1fr!important;gap:6px!important}form.meas .f{display:flex!important;flex-direction:row!important;align-items:center;justify-content:space-between;gap:12px}form.meas .f label{flex:1;margin:0}form.meas .f input{width:92px;flex:none;text-align:right}form.meas .f #mdate{width:140px;text-align:left}
 .todo{border-top:1px solid var(--line);padding:10px 0 6px}.todo:first-of-type{border-top:0}
 .todo-h{display:flex;align-items:flex-start;gap:8px}.todo .ord{display:flex;flex-direction:column;gap:2px}.todo .ord button{border:0;background:none;color:var(--muted);font-size:13px;line-height:1;padding:3px 4px}.todo .ord button:disabled{opacity:.25}
 .todo .tick{flex:none;width:28px;height:28px;border:2px solid var(--line);border-radius:8px;background:var(--surface);color:var(--mat);font-weight:700;font-size:16px;line-height:1}.todo .tick.sm{width:22px;height:22px;font-size:13px;display:inline-grid;place-items:center;border-radius:6px}
@@ -238,7 +239,8 @@ const BODY_AREAS=["Armhole & underarm","Back","Bust","Crotch & rise","Dart manip
 const FIT_GARMENTS=["All garments","Tops & blouses","Shirts","Knit tops & tees","Dresses","Skirts","Pants & shorts","Jeans","Jackets & coats","Jumpsuits","Swim & lingerie"];
 const MKINDS=["Sewing machine","Overlocker","Coverstitch","Embroidery","Other"];
 const NOTION_CATS=["Zip","Elastic","Interfacing","Buttons","Snaps / hardware","Thread","Bias binding","Tape / stay tape","Trim / lace","Needles","Other"];
-const MEAS=["Height","High bust","Full bust","Under bust","Waist","High hip","Full hip","Nape to waist","Shoulder width","Across back","Arm length","Bicep","Wrist","Inseam","Outseam","Crotch depth (rise)","Thigh","Knee","Calf","Neck"];
+const MEAS=["A) Apex to apex", "B) Front torso length: CF neck to waist (without elastic)", "C) Front torso length: CF neck to waist (elastic over bust)", "D) Front length: HPS to waist (elastic over bust)", "E) Total neck circumference", "F) Across shoulders: edge of bone to bone", "G) Distance from HPS to across front", "H) Across front", "I) Centre front (CF) to apex", "J) LPS to apex", "K) Bust (full bust)", "L) Waist (true waist)", "M) Side length at side seam: level from ruler to waist", "N) Length from level above bust to waist", "O) Above bust at smallest circumference (high bust)", "P) Distance from above bust to apex", "Q) Side waist to floor", "R) High hip position down from waist", "S) High hip", "T) Low hip position down from waist", "U) Low hip", "V) Armhole circumference", "W) CF waist to floor", "X) Back torso length (CB)", "Y) Back length from HPS", "Z) Across back", "AA) CB waist to LPS", "BB) L-square parallel to floor, shoulder blade to middle of shoulder seam", "CC) L-square diagonal", "DD) CB neck to hip (along curve of back)", "EE) CB neck to hip (straight tape)"];
+const MEAS_OLD=["Height","High bust","Full bust","Under bust","Waist","High hip","Full hip","Nape to waist","Shoulder width","Across back","Arm length","Bicep","Wrist","Inseam","Outseam","Crotch depth (rise)","Thigh","Knee","Calf","Neck"];
 
 const TODO_GROUPS=[
  ["1 · Decision session","One long session. Come out with no more than 3 makes, each paired with a fabric from the bins. Everything else goes to Later."],
@@ -601,6 +603,10 @@ function listView(col){const c=LISTCONF[col];const chip=c.chips.includes(S.filte
 
 function more(){const meas=S.settings.measurements||{};const shop=(S.settings.shopping||{}).items||[];
   return `<div class="stack" style="gap:22px">
+  <section class="panel stack"><div><h2>My measurements</h2><div class="muted" style="font-size:13px">Centimetres. ${meas.measuredOn?"Measured "+esc(meas.measuredOn)+". ":""}${meas.updated?"Last saved "+esc(meas.updated)+".":""}</div></div>
+    <form class="meas" data-form="meas">${[...MEAS,...MEAS_OLD.filter(m=>(meas.values||{})[m])].map((m,i)=>`<div class="f"><label for="m${i}">${m}</label><input id="m${i}" name="${esc(m)}" inputmode="decimal" value="${esc((meas.values||{})[m]||"")}"></div>`).join("")}
+    <div class="f" style="grid-column:1/-1"><label for="mdate">Date measured</label><input id="mdate" name="_measuredOn" value="${esc(meas.measuredOn||"")}" placeholder="e.g. 19 Sep 2026"></div><div style="grid-column:1/-1"><button class="btn primary">Save measurements</button></div></form>
+  </section>
   ${statsHTML()}
   <section class="panel stack"><div class="row between"><h2>Fabric preview</h2><button class="btn primary small" data-act="tryon">Open</button></div><div class="muted" style="font-size:13px">See a fabric from your stash, or a new photo, on a garment shape before you cut.</div></section>
   <section class="stack"><div class="row between"><h2>Machines</h2><button class="btn primary small" data-act="new" data-col="machines">+ Machine</button></div>
@@ -609,10 +615,6 @@ function more(){const meas=S.settings.measurements||{};const shop=(S.settings.sh
     <form class="row" data-form="shop" style="flex-wrap:nowrap"><input id="shopIn" placeholder="e.g. Jersey needles 80/12, navy Gütermann" style="flex:1;border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:var(--surface);min-width:0"><button class="btn primary small">Add</button></form>
     <div>${shop.length?shop.map(i=>`<label class="check ${i.done?"done":""}"><input type="checkbox" data-act="shoptoggle" data-id="${i.id}" ${i.done?"checked":""}><span style="flex:1">${esc(i.text)}</span><button type="button" class="btn small" data-act="shopdel" data-id="${i.id}" aria-label="Remove">×</button></label>`).join(""):`<div class="muted">Notions, needles and thread you need to pick up.</div>`}</div>
     ${shop.some(i=>i.done)?`<div><button class="btn small" data-act="shopclear">Clear ticked items</button></div>`:""}
-  </section>
-  <section class="panel stack"><div><h2>My measurements</h2><div class="muted" style="font-size:13px">${meas.updated?"Last updated "+esc(meas.updated):"Centimetres. Update when you re-measure."}</div></div>
-    <form class="meas" data-form="meas">${MEAS.map((m,i)=>`<div class="f"><label for="m${i}">${m}</label><input id="m${i}" name="${esc(m)}" inputmode="decimal" value="${esc((meas.values||{})[m]||"")}"></div>`).join("")}
-    <div style="grid-column:1/-1"><button class="btn primary">Save measurements</button></div></form>
   </section>
   <section class="panel stack"><h2>Backup</h2><p class="muted" style="margin:0">Everything you add lives on this phone. Save a backup now and then, photos included, to Files or iCloud Drive. Restoring adds the backup's entries back and replaces any with the same name.</p><div class="row"><button class="btn" data-act="export">Save backup</button><label class="btn" style="color:var(--ink)">Restore a backup<input type="file" accept=".json,application/json" hidden data-restore></label></div><div id="usage" class="muted" style="font-size:13px"></div></section>
   </div>`}
@@ -1050,7 +1052,7 @@ let qT;document.addEventListener("input",e=>{const t=e.target;
 });
 document.addEventListener("submit",async e=>{const f=e.target;
   if(f.dataset.form==="shop"){e.preventDefault();const v=$("#shopIn").value.trim();if(!v)return;const s=S.settings.shopping||{items:[]};if(await saveSettingsDoc("shopping",{items:[...s.items,{id:uid(),text:v,done:false}]}))toast("Added")}
-  if(f.dataset.form==="meas"){e.preventDefault();const values={};[...f.elements].forEach(i=>{if(i.name&&i.value.trim())values[i.name]=i.value.trim()});if(await saveSettingsDoc("measurements",{values,updated:new Date().toLocaleDateString("en-AU",{day:"numeric",month:"short",year:"numeric"})}))toast("Measurements saved")}
+  if(f.dataset.form==="meas"){e.preventDefault();const values={};[...f.elements].forEach(i=>{if(i.name&&i.name!=="_measuredOn"&&i.value.trim())values[i.name]=i.value.trim()});if(await saveSettingsDoc("measurements",{values,measuredOn:(f.elements._measuredOn||{}).value||"",updated:new Date().toLocaleDateString("en-AU",{day:"numeric",month:"short",year:"numeric"})}))toast("Measurements saved")}
 });
 $("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closeSheet()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#sheet").hidden)closeSheet()});
