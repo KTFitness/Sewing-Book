@@ -8662,6 +8662,34 @@
    "tags": "tailored fitted button-up shirt, collar, long sleeves, Rosys",
    "createdAt": 1795299999976,
    "updatedAt": 1795299999976
+  },
+  {
+   "id": "pat-olivia-top",
+   "name": "Olivia Top",
+   "designer": "vintageBambi",
+   "garment": "Top / tee",
+   "status": "Owned",
+   "format": "PDF",
+   "sizeRange": "EU 34–56",
+   "link": "https://vintagebambi.com/products/olivia-top-sewingpattern-english",
+   "notes": "Simple sleeveless top, double layered (self-lined) for opacity and a clean finish. Neckline can be changed, e.g. to a V neck. Described as easy to sew. A4 and A0 files, illustrated instructions; video instructions on Instagram and TikTok. €4.93 (on sale from €6.49). Fabric, yardage and notions aren't listed on the page.\n\n[Web source] Details from the designer's page, 13 Dec 2026.",
+   "tags": "sleeveless, self-lined, double layer, V neck option, easy",
+   "createdAt": 1795700000000,
+   "updatedAt": 1795700000000
+  },
+  {
+   "id": "pat-manhattan",
+   "name": "Manhattan Top and Dress",
+   "designer": "Sewing and the City",
+   "garment": "Dress",
+   "status": "Owned",
+   "format": "PDF",
+   "link": "https://sewingandthecity.mvsite.app/products/courses/view/1140241",
+   "free": true,
+   "notes": "A-line pullover top and dress. Pleated raglan sleeves with the fullness gathered into an inner lining, neck facing, keyhole button closure at the back, optional bow trim. Comes with a 2-lesson sewing tutorial. Free download from the members' area. Sizes and fabrics aren't listed on the page.\n\n[Web source] Details from the designer's page, 13 Dec 2026.",
+   "tags": "A-line, raglan sleeve, pleated sleeve, keyhole back, bow, top and dress, free",
+   "createdAt": 1795699999999,
+   "updatedAt": 1795699999999
   }
  ]
 }
