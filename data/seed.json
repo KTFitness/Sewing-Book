@@ -9719,6 +9719,33 @@
    "order": 170,
    "createdAt": 1795900000017,
    "updatedAt": 1795900000017
+  },
+  {
+   "id": "todo-18",
+   "title": "Glow High FIT PLUS+ — The Ultimate Pattern Pro Package for the Women's Body",
+   "group": "Learning (daily slots)",
+   "order": 200,
+   "notes": "Bought Dec 2026 (order #57460), by accident; can't be returned.",
+   "createdAt": 1796000000000,
+   "updatedAt": 1796000000000
+  },
+  {
+   "id": "todo-19",
+   "title": "Glow High: The Women's Tailored Trousers Masterclass: From Scratch to Seamless Fit",
+   "group": "Learning (daily slots)",
+   "order": 210,
+   "notes": "Bought Dec 2026 (order #57460).",
+   "createdAt": 1796000000001,
+   "updatedAt": 1796000000001
+  },
+  {
+   "id": "todo-20",
+   "title": "Glow High CORE (Pattern-Making Mastery): The Women's Tailored Trousers Masterclass: From Scratch to Seamless Fit",
+   "group": "Learning (daily slots)",
+   "order": 220,
+   "notes": "Bought Dec 2026 (order #57460).",
+   "createdAt": 1796000000002,
+   "updatedAt": 1796000000002
   }
  ]
 }
