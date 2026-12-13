@@ -137,6 +137,12 @@ nav.tabs .in{display:grid;grid-template-columns:repeat(7,1fr);max-width:900px;ma
 nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 9px;text-decoration:none;color:var(--muted);font-size:10.5px;font-weight:600;min-width:0;white-space:nowrap}
 nav.tabs a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs a[aria-current="page"]{color:var(--mat)}
+.todo{border-top:1px solid var(--line);padding:10px 0 6px}.todo:first-of-type{border-top:0}
+.todo-h{display:flex;align-items:flex-start;gap:8px}.todo .ord{display:flex;flex-direction:column;gap:2px}.todo .ord button{border:0;background:none;color:var(--muted);font-size:13px;line-height:1;padding:3px 4px}.todo .ord button:disabled{opacity:.25}
+.todo .tick{flex:none;width:28px;height:28px;border:2px solid var(--line);border-radius:8px;background:var(--surface);color:var(--mat);font-weight:700;font-size:16px;line-height:1}.todo .tick.sm{width:22px;height:22px;font-size:13px;display:inline-grid;place-items:center;border-radius:6px}
+.todo .tt{border:0;background:none;text-align:left;font:inherit;font-size:16px;color:var(--ink);padding:3px 0;flex:1}.todo.done .tt{text-decoration:line-through;color:var(--muted)}
+.todo .stepsbtn{border:0;background:none;color:var(--mat);font:inherit;font-size:14px;margin:2px 0 0 64px;padding:2px 0}
+.tdsteps{margin:4px 0 0 64px;display:grid;gap:4px}.tdstep{display:flex;gap:8px;align-items:flex-start;border:0;background:none;text-align:left;font:inherit;font-size:14px;color:var(--ink);padding:2px 0}.tdstep[aria-pressed="true"] span:last-child{text-decoration:line-through;color:var(--muted)}
 
 /* sheet */
 .sheet{position:fixed;inset:0;z-index:20;background:rgba(10,15,13,.45);display:flex;align-items:flex-end;justify-content:center}
@@ -234,7 +240,24 @@ const MKINDS=["Sewing machine","Overlocker","Coverstitch","Embroidery","Other"];
 const NOTION_CATS=["Zip","Elastic","Interfacing","Buttons","Snaps / hardware","Thread","Bias binding","Tape / stay tape","Trim / lace","Needles","Other"];
 const MEAS=["Height","High bust","Full bust","Under bust","Waist","High hip","Full hip","Nape to waist","Shoulder width","Across back","Arm length","Bicep","Wrist","Inseam","Outseam","Crotch depth (rise)","Thigh","Knee","Calf","Neck"];
 
+const TODO_GROUPS=[
+ ["1 · Decision session","One long session. Come out with no more than 3 makes, each paired with a fabric from the bins. Everything else goes to Later."],
+ ["2 · Alterations triage","One long session. Sort the pile into quick (under 30 min), medium and big. Do quick ones until your hard stop; the rest feed the Tuesday and Thursday slots."],
+ ["3 · Blocks","Check the t-shirt block first. If it's right, it's the base for resizing your tees and shirts. After this, rotate between blocks, makes and the bigger alterations, with one quick alteration as a warm-up."],
+ ["Makes","The makes you've decided on."],
+ ["Learning (daily slots)","One course at a time, in your short daily slots, not your long sessions."],
+ ["Admin",""],
+ ["Watching","Background watches, not tasks. They stay here so they don't sit on your list looking undone."],
+ ["Later","Parked. You don't need to look at these."]];
+const TODO_G=TODO_GROUPS.map(g=>g[0]);
+const RHYTHM_DEF={mon:"One lesson of Commercial Pattern Rescue",tue:"One quick alteration",wed:"One lesson of the Seamwork workshop or the Project Patterns course",thu:"One quick alteration",fri:"Prep for the long session: cutting, tracing, threading, choosing fabric",sat:"A book chapter with a cuppa, or nothing at all",sun:"A book chapter with a cuppa, or nothing at all"};
+const DAYS=[["mon","Monday"],["tue","Tuesday"],["wed","Wednesday"],["thu","Thursday"],["fri","Friday"],["sat","Saturday"],["sun","Sunday"]];
 const SCHEMA={
+ todos:[
+  {k:"title",l:"To do",t:"text",req:1},
+  {k:"group",l:"Where it sits in the plan",t:"select",o:TODO_G},
+  {k:"steps",l:"Steps",t:"textarea",ph:"One step per line. Tick them off from the Plan page."},
+  {k:"notes",l:"Notes",t:"textarea"}],
  makes:[
   {k:"title",l:"What are you making?",t:"text",req:1},
   {k:"status",l:"Status",t:"select",o:STATUSES},
@@ -416,7 +439,7 @@ async function resolvePat(label){label=String(label||"").trim();if(!label)return
 const costTotal=m=>(m.costs||[]).reduce((t,c)=>t+money(c.amount),0)||money(m.cost);
 const SET_FIELDS=[["usedFor","Used for","e.g. Side seams, hems"],["needle","Needle","e.g. Jersey 80/12"],["thread","Thread",""],["stitch","Stitch",""],["length","Length",""],["width","Width",""],["tension","Tension",""],["diff","Diff. feed",""],["foot","Foot",""],["notes","Notes",""]];
 
-const S={alterations:[],tips:[],fitting:[],makes:[],inspo:[],patterns:[],fabrics:[],machines:[],notions:[],tl:[],tlMeta:null,show:{},settings:{},ready:false,db:undefined,assets:null,downloads:null,filters:{}};
+const S={todos:[],alterations:[],tips:[],fitting:[],makes:[],inspo:[],patterns:[],fabrics:[],machines:[],notions:[],tl:[],tlMeta:null,show:{},settings:{},ready:false,db:undefined,assets:null,downloads:null,filters:{}};
 const $=(s,el=document)=>el.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=v=>String(v||"").trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
@@ -459,7 +482,7 @@ function pastBlock(list,opts={}){
 }
 
 /* ---------- views ---------- */
-const VIEWS={home,tips,makes:()=>{const seg=S.filters.mseg||"makes";return `<div class="stack"><div class="seg" role="group" aria-label="Makes or alterations">${[["makes","Makes"],["alterations","Alterations"]].map(([k,l])=>`<button data-act="mseg" data-v="${k}" aria-pressed="${seg===k}">${l}</button>`).join("")}</div>${listView(seg)}</div>`},inspo:()=>listView("inspo"),patterns:()=>listView("patterns"),stash,more};
+const VIEWS={home,plan,tips,makes:()=>{const seg=S.filters.mseg||"makes";return `<div class="stack"><div class="seg" role="group" aria-label="Makes or alterations">${[["makes","Makes"],["alterations","Alterations"]].map(([k,l])=>`<button data-act="mseg" data-v="${k}" aria-pressed="${seg===k}">${l}</button>`).join("")}</div>${listView(seg)}</div>`},inspo:()=>listView("inspo"),patterns:()=>listView("patterns"),stash,more};
 function tips(){const seg=S.filters.tseg||"tips";return `<div class="stack"><div class="seg" role="group" aria-label="Tips section">${[["tips","Sewing tips"],["fitting","Fitting"]].map(([k,l])=>`<button data-act="tseg" data-v="${k}" aria-pressed="${seg===k}">${l}</button>`).join("")}</div>${seg==="tips"?groupView("tips","category",TIP_CATS):groupView("fitting","area",BODY_AREAS)}</div>`}
 function groupView(col,key,groups){const sel=S.filters[col+"Grp"]||"";const q=norm(S.filters[col+"Q"]);const gF=col==="fitting"?(S.filters.fitG||""):"";
   let items=[...S[col]].sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
@@ -496,7 +519,10 @@ function home(){
   const active=[...S.makes.filter(m=>["Planned","Cutting","Sewing"].includes(m.status)).map(m=>["makes",m]),...S.alterations.filter(m=>["Planned","In progress"].includes(m.status)).map(m=>["alterations",m])].sort((a,b)=>(b[1].updatedAt||0)-(a[1].updatedAt||0));
   const recent=[...S.inspo].sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).slice(0,6);
   const fin=S.makes.filter(m=>m.status==="Finished").length;
+  const r=rhythm(),tk=todayKey();const nextT=TODO_G.map(g=>S.todos.filter(x=>!x.done&&(x.group||"Later")===g).sort(todoSort)).flat().filter(x=>x.group!=="Watching"&&x.group!=="Later").slice(0,3);
   return `<div class="stack" style="gap:20px">
+  <section class="panel stack" style="gap:10px"><div class="row between"><div><div class="eyebrow">Today's slot · ${DAYS.find(d=>d[0]===tk)[1]}</div><h2 style="margin:2px 0 0">${esc(r[tk])}</h2></div><a href="#plan" class="btn small">Plan</a></div>
+    ${nextT.length?`<div class="eyebrow" style="margin-top:4px">Next on the list</div>${nextT.map(x=>`<a class="li" href="#plan"><span class="tx"><div class="t">${esc(x.title)}</div><div class="s">${esc(x.group||"")}</div></span></a>`).join("")}`:""}</section>
   <section class="panel stack">
     <div><div class="eyebrow">Before you thread up</div><h1>What did I use last time?</h1></div>
     <p class="muted" style="margin:0">Pick the fabric (and garment, if you like). Your past makes with matching fabric show their needles and machine settings.</p>
@@ -874,6 +900,46 @@ async function moveTo(col,id,to,v){if(!S.db)return toast("Can't save: not signed
     if(to==="inspo"){if(o.steps){o.notes=[o.notes,"Steps:\n"+o.steps].filter(Boolean).join("\n\n");delete o.steps}if(o.source){o.notes=["From "+o.source,o.notes].filter(Boolean).join("\n\n");delete o.source}delete o.settings;delete o.rating}
     await S.db.collection(to).doc(id).set(o);await S.db.collection(col).doc(id).delete()}
    closeSheet();toast("Moved to "+v);setTimeout(()=>detail(to,id),150)}catch(e){toast("Couldn't move it. Try again.")}}
+
+/* ---------- Plan / to-do ---------- */
+const stepList=x=>String(x.steps||"").split(/\n+/).map(t=>t.trim()).filter(Boolean).map(t=>({done:/^✓\s*/.test(t),t:t.replace(/^✓\s*/,"").replace(/^\s*(\d+[.)]|[-•*])\s*/,"")}));
+const todoSort=(a,b)=>(a.order??a.createdAt??0)-(b.order??b.createdAt??0);
+function rhythm(){return Object.assign({},RHYTHM_DEF,(S.settings.rhythm||{}).days||{})}
+function todayKey(){return ["sun","mon","tue","wed","thu","fri","sat"][new Date().getDay()]}
+function todoRow(x,i,arr){const st=stepList(x),dn=st.filter(z=>z.done).length,open=S.show["td-"+x.id];
+  return `<div class="todo${x.done?" done":""}">
+  <div class="todo-h"><div class="ord"><button data-act="tdmove" data-id="${x.id}" data-d="-1" ${i===0?"disabled":""} aria-label="Move up">▲</button><button data-act="tdmove" data-id="${x.id}" data-d="1" ${i===arr.length-1?"disabled":""} aria-label="Move down">▼</button></div>
+   <button class="tick" data-act="tddone" data-id="${x.id}" aria-pressed="${!!x.done}" aria-label="${x.done?"Mark not done":"Mark done"}">${x.done?"✓":""}</button>
+   <button class="tt" data-act="open" data-col="todos" data-id="${x.id}">${esc(x.title)}</button></div>
+  ${st.length?`<button class="stepsbtn" data-act="tdsteps" data-id="${x.id}">${open?"▾":"▸"} steps (${dn}/${st.length})</button>`:""}
+  ${open&&st.length?`<div class="tdsteps">${st.map((z,k)=>`<button class="tdstep" data-act="tdstep" data-id="${x.id}" data-k="${k}" aria-pressed="${z.done}"><span class="tick sm">${z.done?"✓":""}</span><span>${esc(z.t)}</span></button>`).join("")}</div>`:""}
+  ${x.notes?`<div class="muted" style="font-size:13px;margin:4px 0 0 64px">${esc(x.notes)}</div>`:""}</div>`}
+function plan(){const seg=S.filters.pseg||"todo";
+  const head=`<div class="row between"><h1>Sewing plan</h1><button class="btn primary small" data-act="new" data-col="todos">+ To do</button></div>
+  <div class="seg" role="group" aria-label="Plan section">${[["todo","To do"],["week","Weekly rhythm"]].map(([k,l])=>`<button data-act="pseg" data-v="${k}" aria-pressed="${seg===k}">${l}</button>`).join("")}</div>`;
+  if(seg==="week"){const r=rhythm(),tk=todayKey();
+    return `<div class="stack">${head}
+    <section class="panel stack"><h2>Short daily slot</h2><p class="muted" style="margin:0">30 to 45 minutes, with the machine or table already set up.</p>
+     <div class="list">${DAYS.map(([k,l])=>`<div class="li"${k===tk?' style="background:var(--sunk)"':""}><span class="tx"><div class="t">${l}${k===tk?" · today":""}</div><div class="s">${esc(r[k])}</div></span></div>`).join("")}</div>
+     <div><button class="btn small" data-act="rhythm">Edit the daily slots</button></div></section>
+    <section class="panel stack"><h2>Long sessions</h2><p class="muted" style="margin:0">One or two a week, about 3.5 hours with a hard stop.</p>
+     <ol class="steps"><li>The decision session: fabric bins, photos, bags and bucket hats. Come out with 3 makes at most.</li><li>Alterations triage: quick, medium and big. Quick ones feed Tuesday and Thursday.</li><li>The t-shirt block check.</li><li>Then rotate between blocks, makes and the bigger alterations, with one quick alteration as a warm-up.</li></ol></section></div>`}
+  const all=S.todos;const done=all.filter(x=>x.done);
+  const groups=[...TODO_GROUPS,...[...new Set(all.map(x=>x.group).filter(g=>g&&!TODO_G.includes(g)))].map(g=>[g,""])];
+  const showDone=S.show.tdDone;
+  return `<div class="stack">${head}
+  ${groups.map(([g,note])=>{const items=all.filter(x=>!x.done&&(x.group||"Later")===g).sort(todoSort);if(!items.length&&g!=="Later")return "";
+    return `<section class="panel stack" style="gap:8px"><div class="row between"><h2 style="margin:0">${esc(g)}</h2><button class="btn small" data-act="new" data-col="todos" data-k="group" data-v="${esc(g)}">+ Add</button></div>
+    ${note?`<p class="muted" style="margin:0;font-size:13px">${esc(note)}</p>`:""}
+    ${items.length?items.map((x,i,arr)=>todoRow(x,i,arr)).join(""):`<p class="muted" style="margin:0">Nothing parked.</p>`}</section>`}).join("")}
+  ${done.length?`<section class="stack"><button class="btn small" data-act="tdshowdone">${showDone?"Hide":"Show"} done (${done.length})</button>${showDone?done.sort((a,b)=>(b.doneAt||0)-(a.doneAt||0)).map((x,i,arr)=>todoRow(x,i,arr)).join(""):""}</section>`:""}
+  </div>`}
+async function tdSave(id,patch){if(!S.db)return toast("Can't save here");try{await S.db.collection("todos").doc(id).update({...patch,updatedAt:Date.now()})}catch(e){toast("Couldn't save. Try again.")}}
+async function tdMove(id,d){const x=byId("todos",id);if(!x)return;const arr=S.todos.filter(t=>!t.done&&(t.group||"Later")===(x.group||"Later")).sort(todoSort);const i=arr.findIndex(t=>t.id===id),j=i+d;if(j<0||j>=arr.length)return;
+  arr.forEach((t,k)=>t._o=k*10);[arr[i]._o,arr[j]._o]=[arr[j]._o,arr[i]._o];for(const t of arr)if(t.order!==t._o)await S.db.collection("todos").doc(t.id).update({order:t._o})}
+function rhythmSheet(){const r=rhythm();openSheet(`<div class="bar"><h2>Daily slots</h2><button class="btn small" data-act="close">Close</button></div>
+  <form class="stack" onsubmit="return false">${DAYS.map(([k,l])=>`<div class="f"><label for="rh-${k}">${l}</label><input id="rh-${k}" value="${esc(r[k])}"></div>`).join("")}
+  <div class="row"><button class="btn primary" data-act="rhsave">Save</button><button class="btn" data-act="rhreset">Reset to the plan</button></div></form>`)}
 function bulkSheet(){openSheet(`<div class="bar"><h2>Paste a pattern list</h2><button class="btn small" data-act="close">Close</button></div>
   <div class="stack"><p class="muted" style="margin:0">One pattern per line. Use <b>Designer: Pattern name</b>, just the name, or paste Threadloop pattern links. You can fill in the details later.</p>
   <form onsubmit="return false"><textarea id="bulkIn" style="width:100%;min-height:220px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--surface)" placeholder="Closet Core: Pietra Pants&#10;Helen's Closet: Blanca Flight Suit&#10;https://threadloop.app/patterns/…"></textarea></form>
@@ -890,7 +956,7 @@ async function bulkGo(){if(!S.db)return toast("Can't save: not signed in");const
 
 async function saveSettingsDoc(key,val){if(!S.db)return toast("Can't save: not signed in");try{await S.db.collection("settings").doc(key).set(val);return true}catch(e){toast("Couldn't save");return false}}
 async function exportAll(){const data={app:"sewing-book",v:2,exported:new Date().toISOString(),docs:{},photos:{}};
-  for(const c of ["makes","alterations","tips","fitting","inspo","patterns","fabrics","notions","machines"])data.docs[c]=S[c];data.docs.settings=Object.values(S.settings);
+  for(const c of ["todos","makes","alterations","tips","fitting","inspo","patterns","fabrics","notions","machines"])data.docs[c]=S[c];data.docs.settings=Object.values(S.settings);
   toast("Packing backup…");
   for(const [id] of LOCALURL){try{const b=await IDB.get("blobs",id);if(b)data.photos[id]=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)})}catch(_){}}
   const name="sewing-book-backup-"+new Date().toISOString().slice(0,10)+".json";
@@ -905,10 +971,10 @@ async function restoreBackup(file){let j;try{j=JSON.parse(await file.text())}cat
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
   if(b.tagName==="A"&&a==="open")e.preventDefault();
   if(a==="quickadd")return openSheet(`<div class="bar"><h2>Add</h2><button class="btn small" data-act="close">Close</button></div><div class="list">
-    ${[["inspo","Inspo or screenshot"],["tips","A sewing tip"],["fitting","A fitting note"],["makes","A make"],["alterations","An alteration"],["patterns","A pattern"],["fabrics","Fabric to the stash"],["notions","A notion (zip, elastic, interfacing…)"],["machines","A machine"]].map(([c,l])=>`<button class="li" data-act="new" data-col="${c}"><span class="tx"><div class="t">${l}</div></span></button>`).join("")}
+    ${[["todos","A sewing to-do"],["inspo","Inspo or screenshot"],["tips","A sewing tip"],["fitting","A fitting note"],["makes","A make"],["alterations","An alteration"],["patterns","A pattern"],["fabrics","Fabric to the stash"],["notions","A notion (zip, elastic, interfacing…)"],["machines","A machine"]].map(([c,l])=>`<button class="li" data-act="new" data-col="${c}"><span class="tx"><div class="t">${l}</div></span></button>`).join("")}
     <button class="li" data-act="bulk"><span class="tx"><div class="t">Paste a list of patterns</div><div class="s">From Threadloop or anywhere else</div></span></button></div>`);
   if(a==="close")return closeSheet();
-  if(a==="new"){const c=b.dataset.col;const pre=c==="makes"?{status:"Planned"}:c==="alterations"?{status:"To do"}:c==="patterns"?{status:"Owned"}:c==="inspo"?{kind:"Inspiration"}:c==="fitting"?{garmentGroup:S.filters.fitG||"All garments"}:{};if(b.dataset.k&&b.dataset.v)pre[b.dataset.k]=b.dataset.v;return editForm(c,null,pre)}
+  if(a==="new"){const c=b.dataset.col;const pre=c==="makes"?{status:"Planned"}:c==="alterations"?{status:"To do"}:c==="patterns"?{status:"Owned"}:c==="inspo"?{kind:"Inspiration"}:c==="todos"?{group:"Later",order:Date.now()}:c==="fitting"?{garmentGroup:S.filters.fitG||"All garments"}:{};if(b.dataset.k&&b.dataset.v)pre[b.dataset.k]=b.dataset.v;return editForm(c,null,pre)}
   if(a==="mseg"){S.filters.mseg=b.dataset.v;return render()}
   if(a==="tseg"){S.filters.tseg=b.dataset.v;return render()}
   if(a==="grp"){S.filters[b.dataset.col+"Grp"]=b.dataset.v;window.scrollTo(0,0);return render()}
@@ -946,6 +1012,14 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-act]
   if(a==="makefrompat"){const x=byId("patterns",b.dataset.id);return editForm("makes",null,{title:x.name,status:"Planned",garment:x.garment,patternId:x.id,size:x.mySize,fit:x.adjustments})}
   if(a==="dupe"){const x=byId("makes",b.dataset.id);const c=JSON.parse(JSON.stringify(x));["id","photos","rating","again","started","finished","cost","createdAt","updatedAt","fabricId"].forEach(k=>delete c[k]);c.status="Planned";c.title=x.title+" (again)";c.fit=[x.fit,x.nextTime&&("Last time noted: "+x.nextTime)].filter(Boolean).join("\n\n");return editForm("makes",null,c)}
   if(a==="bulk")return bulkSheet();
+  if(a==="pseg"){S.filters.pseg=b.dataset.v;return render()}
+  if(a==="tddone"){const x=byId("todos",b.dataset.id);if(x)tdSave(x.id,{done:!x.done,doneAt:x.done?null:Date.now()});return}
+  if(a==="tdsteps"){S.show["td-"+b.dataset.id]=!S.show["td-"+b.dataset.id];return render()}
+  if(a==="tdstep"){const x=byId("todos",b.dataset.id);if(!x)return;const st=stepList(x);const k=+b.dataset.k;st[k].done=!st[k].done;tdSave(x.id,{steps:st.map(z=>(z.done?"✓ ":"")+z.t).join("\n")});return}
+  if(a==="tdmove")return tdMove(b.dataset.id,+b.dataset.d);
+  if(a==="tdshowdone"){S.show.tdDone=!S.show.tdDone;return render()}
+  if(a==="rhythm")return rhythmSheet();
+  if(a==="rhsave"||a==="rhreset"){const days={};if(a==="rhsave")DAYS.forEach(([k])=>days[k]=$("#rh-"+k).value.trim()||RHYTHM_DEF[k]);if(S.db)S.db.collection("settings").doc("rhythm").set({days:a==="rhsave"?days:{}});closeSheet();toast("Saved");return}
   if(a==="move")return moveSheet(b.dataset.col,b.dataset.id);
   if(a==="moveto")return moveTo(b.dataset.col,b.dataset.id,b.dataset.to,b.dataset.v);
   if(a==="tryon")return tryonSheet(b.dataset.id);
@@ -1031,7 +1105,7 @@ route();
     if(added)await IDB.put("docs",[...seen],"_meta/seeded")}catch(_){}
   try{const tl=await (await fetch("data/threadloop.json",{cache:"no-cache"})).json();db.base.threadloop={};tl.docs.forEach(({id,...d})=>db.base.threadloop[id]=d)}catch(_){S.tlFail=true}
   let rT;const soon=()=>{clearTimeout(rT);rT=setTimeout(()=>{if(!S.form)render()},40)};
-  ["makes","alterations","tips","fitting","inspo","patterns","fabrics","notions","machines","settings","threadloop"].forEach(c=>db.collection(c).onSnapshot(snap=>{
+  ["todos","makes","alterations","tips","fitting","inspo","patterns","fabrics","notions","machines","settings","threadloop"].forEach(c=>db.collection(c).onSnapshot(snap=>{
     const docs=snap.docs.map(d=>({id:d.id,...d.data()}));
     if(c==="settings"){S.settings={};docs.forEach(d=>S.settings[d.id]=d)}else if(c==="threadloop")setTL(docs);else{S[c]=docs;if(c==="patterns")refreshPatDL()}
     S.ready=true;soon()}));

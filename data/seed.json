@@ -9564,5 +9564,161 @@
     }
    ]
   }
+ ],
+ "todos": [
+  {
+   "id": "todo-00",
+   "title": "Go through fabric bins",
+   "group": "1 · Decision session",
+   "order": 0,
+   "createdAt": 1795900000000,
+   "updatedAt": 1795900000000,
+   "steps": "Pull out anything you'd sew in the next few months\nPair fabrics with makes (3 makes at most)\nEverything else goes to Later"
+  },
+  {
+   "id": "todo-01",
+   "title": "Go through iPhone photos to decide on makes",
+   "group": "1 · Decision session",
+   "order": 10,
+   "createdAt": 1795900000001,
+   "updatedAt": 1795900000001,
+   "steps": "Add keepers to the Inspo board\nAdd any to the shortlist of 3 makes"
+  },
+  {
+   "id": "todo-02",
+   "title": "Bags? — decide on project",
+   "group": "1 · Decision session",
+   "order": 20,
+   "createdAt": 1795900000002,
+   "updatedAt": 1795900000002,
+   "steps": "Decide: yes, no or not this year"
+  },
+  {
+   "id": "todo-03",
+   "title": "Bucket hats? — decide on project",
+   "group": "1 · Decision session",
+   "order": 30,
+   "createdAt": 1795900000003,
+   "updatedAt": 1795900000003,
+   "steps": "Decide: yes, no or not this year"
+  },
+  {
+   "id": "todo-04",
+   "title": "Look through Claude for track pants and shorts pimping ideas",
+   "group": "1 · Decision session",
+   "order": 40,
+   "createdAt": 1795900000004,
+   "updatedAt": 1795900000004
+  },
+  {
+   "id": "todo-05",
+   "title": "Make a plan for alterations",
+   "group": "2 · Alterations triage",
+   "order": 50,
+   "createdAt": 1795900000005,
+   "updatedAt": 1795900000005,
+   "steps": "Pile everything up\nSort into quick (under 30 min), medium and big\nDo quick ones until the hard stop\nRemaining quick ones go to Tuesday and Thursday slots"
+  },
+  {
+   "id": "todo-06",
+   "title": "Make another t shirt to check t shirt block",
+   "group": "3 · Blocks",
+   "order": 60,
+   "createdAt": 1795900000006,
+   "updatedAt": 1795900000006
+  },
+  {
+   "id": "todo-07",
+   "title": "Make blocks on planet pattern",
+   "group": "3 · Blocks",
+   "order": 70,
+   "createdAt": 1795900000007,
+   "updatedAt": 1795900000007
+  },
+  {
+   "id": "todo-08",
+   "title": "Go through all tshirts and shirts and resize",
+   "group": "3 · Blocks",
+   "order": 80,
+   "createdAt": 1795900000008,
+   "updatedAt": 1795900000008,
+   "steps": "Do this after the t-shirt block check"
+  },
+  {
+   "id": "todo-09",
+   "title": "Towel dress + bucket hat + bag (use white towel for main body and pink towel dress for pockets, hat and bag)",
+   "group": "Makes",
+   "order": 90,
+   "createdAt": 1795900000009,
+   "updatedAt": 1795900000009
+  },
+  {
+   "id": "todo-10",
+   "title": "Make more waterproof covers",
+   "group": "Makes",
+   "order": 100,
+   "createdAt": 1795900000010,
+   "updatedAt": 1795900000010
+  },
+  {
+   "id": "todo-11",
+   "title": "Go through project patterns course and glow high course - make a plan for completing",
+   "group": "Learning (daily slots)",
+   "order": 110,
+   "createdAt": 1795900000011,
+   "updatedAt": 1795900000011,
+   "steps": "Commercial Pattern Rescue (the one your list calls Glow High) first: one lesson each Monday\nThen the Project Patterns course on Wednesdays"
+  },
+  {
+   "id": "todo-12",
+   "title": "Work through skills worship on seawork",
+   "group": "Learning (daily slots)",
+   "order": 120,
+   "createdAt": 1795900000012,
+   "updatedAt": 1795900000012,
+   "steps": "Wednesday slot, after Commercial Pattern Rescue"
+  },
+  {
+   "id": "todo-13",
+   "title": "Go through and read sewing books",
+   "group": "Learning (daily slots)",
+   "order": 130,
+   "createdAt": 1795900000013,
+   "updatedAt": 1795900000013,
+   "steps": "One chapter with a cuppa at the weekend, or use as reference when a make needs it"
+  },
+  {
+   "id": "todo-14",
+   "title": "Sewing Plans",
+   "group": "Admin",
+   "order": 140,
+   "createdAt": 1795900000014,
+   "updatedAt": 1795900000014,
+   "notes": "Its 5 steps were in your life tracker, but I couldn't see them in your screenshot. Add them with Edit."
+  },
+  {
+   "id": "todo-15",
+   "title": "Go through Claude's suggestions for organising sewing",
+   "group": "Admin",
+   "order": 150,
+   "createdAt": 1795900000015,
+   "updatedAt": 1795900000015
+  },
+  {
+   "id": "todo-16",
+   "title": "Add striped ruffle shirt to sewing book",
+   "group": "Admin",
+   "order": 160,
+   "createdAt": 1795900000016,
+   "updatedAt": 1795900000016
+  },
+  {
+   "id": "todo-17",
+   "title": "Second-hand Lutterloh alerts — keep watching",
+   "group": "Watching",
+   "order": 170,
+   "createdAt": 1795900000017,
+   "updatedAt": 1795900000017
+  }
  ]
 }
