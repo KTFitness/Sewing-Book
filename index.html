@@ -426,7 +426,7 @@ const blob=id=>/[\/.]/.test(id)?id:(LOCALURL.get(id)||"");
 const byId=(col,id)=>S[col].find(x=>x.id===id);
 const ph=s=>esc((s||"?").trim().charAt(0).toUpperCase());
 function toast(msg){const t=$("#toast");t.textContent=msg;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2600)}
-function media(p,cls=""){if(!p)return"";return p.v?`<video src="${blob(p.id)}" muted playsinline preload="metadata" class="${cls}"></video>`:`<img src="${blob(p.id)}" alt="" loading="lazy" class="${cls}">`}
+function media(p,cls=""){if(!p)return"";return p.v?`<video src="${blob(p.id)}" muted playsinline preload="metadata" class="${cls}"></video>`:`<img src="${blob(p.id)}" alt="" loading="lazy" referrerpolicy="no-referrer" class="${cls}">`}
 function firstPhoto(x){return (x.photos||[])[0]}
 function embedSrc(link){if(!link)return"";let m=link.match(/instagram\.com\/(?:p|reel|reels|tv)\/([A-Za-z0-9_-]+)/);if(m)return `https://www.instagram.com/p/${m[1]}/embed/`;
   m=link.match(/facebook\.com\/(?:reel\/|watch\/?\?v=)(\d+)/);if(m)return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent("https://www.facebook.com/reel/"+m[1])}&show_text=false&width=340`;return""}
@@ -661,7 +661,7 @@ function detail(col,id){const x=byId(col,id);if(!x)return;const sch=SCHEMA[col];
   openSheet(`<div class="bar"><h2>${esc(title(col,x))}</h2><button class="btn small" data-act="close">Close</button></div>
   <div class="stack" style="gap:18px">
   ${!photos.length&&embedSrc(x.link)?`<iframe class="embfull" src="${esc(embedSrc(x.link))}" loading="lazy" allowfullscreen title="Original post"></iframe>`:""}
-  ${photos.length?`<div class="gallery">${photos.map(p=>p.v?`<video src="${blob(p.id)}" controls playsinline preload="metadata"></video>`:`<img src="${blob(p.id)}" alt="">`).join("")}</div>`:""}
+  ${photos.length?`<div class="gallery">${photos.map(p=>p.v?`<video src="${blob(p.id)}" controls playsinline preload="metadata"></video>`:`<img src="${blob(p.id)}" alt="" referrerpolicy="no-referrer">`).join("")}</div>`:""}
   ${col==="makes"?`<div><span class="pill" style="--c:var(${STCOL[x.status]||"--st-idea"})">${esc(x.status||"Idea")}</span></div>`:col==="alterations"?`<div><span class="pill" style="--c:var(${ALTCOL[x.status]||"--st-idea"})">${esc(x.status||"To do")}</span></div>`:""}
   ${col==="fitting"?"":stepsHTML}
   ${rows?`<dl class="kv">${rows}</dl>`:""}
@@ -1022,6 +1022,11 @@ route();
   {const REN={"Sleeves & cuffs":"Sleeves, cuffs & armhole","Alterations":"Alterations & repairs"};for(const [id,d] of Object.entries(db.local.tips||{})){if(REN[d.category]){d.category=REN[d.category];await IDB.put("docs",d,"tips/"+id)}}}
   {const mid="mvxovqilpsnemr",m=(db.local.makes||{})[mid];if(m&&!(db.local.alterations||{})[mid]){const st={Idea:"To do",Planned:"Planned",Cutting:"In progress",Sewing:"In progress",Finished:"Done",Abandoned:"Gave up"}[m.status]||"To do";const a={...m,status:st};await IDB.put("docs",a,"alterations/"+mid);(db.local.alterations=db.local.alterations||{})[mid]=a;await IDB.del("docs","makes/"+mid);delete db.local.makes[mid];seen.add("alterations/"+mid);await IDB.put("docs",[...seen],"_meta/seeded")}}
   try{const seed=await (await fetch("data/seed.json",{cache:"no-cache"})).json();let added=false;
+    const pseen=new Set((await IDB.get("docs","_meta/seedPhotos"))||[]);let padded=false;
+    /* Pictures Claude adds later to an entry already on this device: copy them on once, only if the entry still has none. */
+    for(const [c,list] of Object.entries(seed))for(const d of list){const key=c+"/"+d.id;if(!(d.photos&&d.photos.length)||pseen.has(key))continue;pseen.add(key);padded=true;
+      const cur=(db.local[c]||{})[d.id];if(seen.has(key)&&cur&&!(cur.photos&&cur.photos.length)){const nd={...cur,photos:d.photos};await IDB.put("docs",nd,key);db.local[c][d.id]=nd}}
+    if(padded)await IDB.put("docs",[...pseen],"_meta/seedPhotos");
     for(const [c,list] of Object.entries(seed))for(const d of list){const key=c+"/"+d.id;if(seen.has(key))continue;seen.add(key);added=true;if(!(db.local[c]||{})[d.id]){const {id,...rest}=d;await IDB.put("docs",rest,key);(db.local[c]=db.local[c]||{})[id]=rest}}
     if(added)await IDB.put("docs",[...seen],"_meta/seeded")}catch(_){}
   try{const tl=await (await fetch("data/threadloop.json",{cache:"no-cache"})).json();db.base.threadloop={};tl.docs.forEach(({id,...d})=>db.base.threadloop[id]=d)}catch(_){S.tlFail=true}
