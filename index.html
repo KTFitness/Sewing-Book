@@ -1108,7 +1108,7 @@ route();
     if(added)await IDB.put("docs",[...seen],"_meta/seeded");
     /* One-off: refresh the Lutterloh book note if it still has the old supplement guess. */
     for(const sd of (seed.patterns||[])){if(!sd.id.startsWith("pat-lutterloh"))continue;const cur=(db.local.patterns||{})[sd.id];
-     if(cur&&cur.notes!==sd.notes&&/around 335 to 341|look like Supplement 329|haven.t guessed what it means|Feb 2023\)\. So the book/.test(cur.notes||"")){const nd={...cur,notes:sd.notes,updatedAt:sd.updatedAt};await IDB.put("docs",nd,"patterns/"+sd.id);db.local.patterns[sd.id]=nd}}
+     if(cur&&cur.notes!==sd.notes&&/around 335 to 341|look like Supplement 329|haven.t guessed what it means|Feb 2023\)\. So the book|Nov 2023\)\. So the book/.test(cur.notes||"")){const nd={...cur,notes:sd.notes,updatedAt:sd.updatedAt};await IDB.put("docs",nd,"patterns/"+sd.id);db.local.patterns[sd.id]=nd}}
   }catch(_){}
   try{const tl=await (await fetch("data/threadloop.json",{cache:"no-cache"})).json();db.base.threadloop={};tl.docs.forEach(({id,...d})=>db.base.threadloop[id]=d)}catch(_){S.tlFail=true}
   let rT;const soon=()=>{clearTimeout(rT);rT=setTimeout(()=>{if(!S.form)render()},40)};
