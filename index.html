@@ -1105,7 +1105,11 @@ route();
       const cur=(db.local[c]||{})[d.id];if(seen.has(key)&&cur&&!(cur.photos&&cur.photos.length)){const nd={...cur,photos:d.photos};await IDB.put("docs",nd,key);db.local[c][d.id]=nd}}
     if(padded)await IDB.put("docs",[...pseen],"_meta/seedPhotos");
     for(const [c,list] of Object.entries(seed))for(const d of list){const key=c+"/"+d.id;if(seen.has(key))continue;seen.add(key);added=true;if(!(db.local[c]||{})[d.id]){const {id,...rest}=d;await IDB.put("docs",rest,key);(db.local[c]=db.local[c]||{})[id]=rest}}
-    if(added)await IDB.put("docs",[...seen],"_meta/seeded")}catch(_){}
+    if(added)await IDB.put("docs",[...seen],"_meta/seeded");
+    /* One-off: refresh the Lutterloh book note if it still has the old supplement guess. */
+    {const sd=(seed.patterns||[]).find(x=>x.id==="pat-lutterloh-system"),cur=(db.local.patterns||{})["pat-lutterloh-system"];
+     if(sd&&cur&&/around 335 to 341/.test(cur.notes||"")){const nd={...cur,notes:sd.notes,updatedAt:sd.updatedAt};await IDB.put("docs",nd,"patterns/pat-lutterloh-system");db.local.patterns["pat-lutterloh-system"]=nd}}
+  }catch(_){}
   try{const tl=await (await fetch("data/threadloop.json",{cache:"no-cache"})).json();db.base.threadloop={};tl.docs.forEach(({id,...d})=>db.base.threadloop[id]=d)}catch(_){S.tlFail=true}
   let rT;const soon=()=>{clearTimeout(rT);rT=setTimeout(()=>{if(!S.form)render()},40)};
   ["todos","makes","alterations","tips","fitting","inspo","patterns","fabrics","notions","machines","settings","threadloop"].forEach(c=>db.collection(c).onSnapshot(snap=>{
