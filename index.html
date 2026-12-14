@@ -96,6 +96,7 @@ h1{font-size:26px} h2{font-size:20px} h3{font-size:17px}
 .list{display:flex;flex-direction:column;gap:8px}
 .grid-cards.pat{grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:10px}
 .card .ph.tlph{aspect-ratio:3/4}
+.iprow{display:flex;align-items:center;gap:6px}.iprow .li{flex:1;min-width:0}.ipbtns{display:flex;gap:4px;flex-shrink:0}
 .grid-cards.pat .card .t{font-size:13px}.grid-cards.pat .card .s{font-size:12px}
 .tlbig{width:260px;max-width:78%;margin-inline:auto;aspect-ratio:3/4;border-radius:10px;border:1px solid var(--line);background-color:var(--sunk)}
 .li{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px;cursor:pointer;text-align:left;width:100%}
@@ -650,6 +651,21 @@ function statsHTML(){const live=S.makes.filter(m=>m.status!=="Abandoned");const 
 function openSheet(html){$("#pane").innerHTML=html;$("#sheet").hidden=false;$("#pane").scrollTop=0;document.body.style.overflow="hidden"}
 function closeSheet(){$("#sheet").hidden=true;$("#pane").innerHTML="";document.body.style.overflow="";S.form=null}
 
+function patRef(id){if(!id)return null;if(String(id).startsWith("tl:")){const sl=id.slice(3);return S.patterns.find(p=>p.tlSlug===sl)||(()=>{const t=S.tl.find(z=>z.s===sl);return t?tlAsPattern(t):null})()}return byId("patterns",id)}
+function patKey(p){return p.tl?"tl:"+p.s:(p.tlSlug?"tl:"+p.tlSlug:p.id)}
+function ipRow(p,why,btns){const th=p.tl?`<span class="th" style="${p.thumb||"font-size:11px;font-weight:700;color:var(--mat)"}">${p.thumb?"":"TL"}</span>`:(()=>{const f=firstPhoto(p);return `<span class="th">${f&&!f.v?media(f):ph(p.name)}</span>`})();
+  const open=p.tl?`data-act="opentl" data-id="${esc(p.s)}"`:`data-act="open" data-col="patterns" data-id="${p.id}"`;
+  return `<div class="iprow"><button class="li" ${open}>${th}<span class="tx"><div class="t">${esc(p.name)}</div><div class="s">${esc([p.designer,why].filter(Boolean).join(" · "))}</div></span></button><div class="ipbtns">${btns}</div></div>`}
+function inspoPats(x){const picks=[...new Set([...(x.pats||[]),...(x.patternId?[x.patternId]:[])])];const pk=new Set(picks.map(id=>{const p=patRef(id);return p?patKey(p):id}));
+  const sg=(S.sug||{})[x.id]||{s:[]};const hide=new Set(x.sugHide||[]);
+  const mine=picks.map(id=>{const p=patRef(id);return p?ipRow(p,"",`<button class="btn small" data-act="iprm" data-id="${x.id}" data-p="${esc(id)}" aria-label="Remove">✕</button>`):""}).join("");
+  const sug=sg.s.filter(z=>!pk.has(z.id)&&!hide.has(z.id)).map(z=>{const p=patRef(z.id);return p?ipRow(p,"Matches: "+z.why,`<button class="btn small" data-act="ipsug" data-id="${x.id}" data-p="${esc(z.id)}">Use</button><button class="btn small" data-act="iphide" data-id="${x.id}" data-p="${esc(z.id)}" aria-label="Not this one">✕</button>`):""}).join("");
+  return `<div class="stack"><h3>Patterns for this</h3>
+  <div class="eyebrow">Your picks</div>${mine?`<div class="list">${mine}</div>`:`<div class="muted">None yet. Add one below, or tap Use on a suggestion.</div>`}
+  <div class="row" style="gap:8px"><input id="ip-add" list="dl-pat" placeholder="Type to search your patterns" autocomplete="off" style="flex:1"><button class="btn small" data-act="ipadd" data-id="${x.id}">Add</button></div>
+  <div class="eyebrow" style="margin-top:6px">Suggested from your stash</div>${sg.note?`<div class="muted" style="font-size:13px">${esc(sg.note)}</div>`:""}
+  ${sug?`<div class="list">${sug}</div>`:`<div class="muted">${sg.s.length?"You've used or dismissed all the suggestions.":"No suggestions: the post doesn't give enough detail to match against your patterns."}</div>`}</div>`}
+async function ipSave(id,ch){const x=byId("inspo",id);if(!x||!S.db)return;await S.db.collection("inspo").doc(id).update(ch);Object.assign(x,ch);detail("inspo",id)}
 function detail(col,id){const x=byId(col,id);if(!x)return;const sch=SCHEMA[col];
   const stepKeys=["steps","fix","garmentFix"];
   const rows=sch.filter(f=>f.k&&!["photos","settings","_lookup","_auto","notions","costs","title","name","tags",...stepKeys].includes(f.k)&&x[f.k]).map(f=>{let v=x[f.k];
@@ -686,6 +702,7 @@ function detail(col,id){const x=byId(col,id);if(!x)return;const sch=SCHEMA[col];
     extra+=`<div class="stack"><h3>Used in</h3>${used.length?`<div class="list">${used.map(m=>li("makes",m)).join("")}</div>`:`<div class="muted">Not linked to a make yet.</div>`}</div><div><button class="btn" data-act="toshop" data-id="${x.id}">Add to shopping list</button></div>`}
   if(col==="machines"){const used=S.makes.filter(m=>(m.settings||[]).some(s=>s.machineId===x.id));
     extra+=`<div class="stack"><h3>Makes using this machine</h3>${used.length?`<div class="list">${used.map(m=>li("makes",m)).join("")}</div>`:`<div class="muted">None logged yet.</div>`}</div>`}
+  if(col==="inspo")extra+=inspoPats(x);
   if(col==="inspo"&&x.link)extra+=`<div><a class="btn" href="${esc(x.link)}" target="_blank" rel="noopener">Open original ↗</a></div>`;
   openSheet(`<div class="bar"><h2>${esc(title(col,x))}</h2><button class="btn small" data-act="close">Close</button></div>
   <div class="stack" style="gap:18px">
@@ -1011,6 +1028,12 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-act]
   if(a==="delset"){readSet();S.form.settings.splice(+b.dataset.i,1);drawSet();return}
   if(a==="copyset"){const m=byId("makes",b.dataset.id)||byId("alterations",b.dataset.id);if(!m)return;readSet();S.form.settings=[...S.form.settings.filter(s=>Object.keys(s).length),...JSON.parse(JSON.stringify(m.settings||[]))];drawSet();toast("Settings copied in. Adjust as needed.");$("#setrows").scrollIntoView({behavior:"smooth",block:"start"});return}
   if(a==="rmphoto"){const [p]=S.form.photos.splice(+b.dataset.i,1);if(p)S.form.removed.push(p.id);drawThumbs();return}
+  if(a==="ipsug"||a==="ipadd"||a==="iprm"||a==="iphide"){const x=byId("inspo",b.dataset.id);if(!x)return;const cur=[...new Set([...(x.pats||[]),...(x.patternId?[x.patternId]:[])])];
+    if(a==="ipsug")return ipSave(x.id,{pats:[...cur,b.dataset.p]});
+    if(a==="iphide")return ipSave(x.id,{sugHide:[...(x.sugHide||[]),b.dataset.p]});
+    if(a==="iprm"){const ch={pats:cur.filter(z=>z!==b.dataset.p)};if(x.patternId===b.dataset.p)ch.patternId="";return ipSave(x.id,ch)}
+    const lab=$("#ip-add").value.trim();if(!lab)return toast("Type a pattern name first");const own=S.patterns.find(p=>patLabel(p)===lab||p.name===lab);let pid=own&&own.id;
+    if(!pid){const t=S.tl.find(z=>patLabel({n:z.n,d:z.d})===lab);if(t)pid="tl:"+t.s}if(!pid)return toast("Pick a pattern from the list");return ipSave(x.id,{pats:[...cur,pid]})}
   if(a==="makefrom"){const x=byId("inspo",b.dataset.id);return editForm("makes",null,{title:x.title,status:"Idea",garment:x.garment,fabricType:x.fabricType,patternId:x.patternId,construction:x.notes?("From inspo: "+x.notes):"",tags:x.tags})}
   if(a==="makefrompat"){const x=byId("patterns",b.dataset.id);return editForm("makes",null,{title:x.name,status:"Planned",garment:x.garment,patternId:x.id,size:x.mySize,fit:x.adjustments})}
   if(a==="dupe"){const x=byId("makes",b.dataset.id);const c=JSON.parse(JSON.stringify(x));["id","photos","rating","again","started","finished","cost","createdAt","updatedAt","fabricId"].forEach(k=>delete c[k]);c.status="Planned";c.title=x.title+" (again)";c.fit=[x.fit,x.nextTime&&("Last time noted: "+x.nextTime)].filter(Boolean).join("\n\n");return editForm("makes",null,c)}
@@ -1110,6 +1133,7 @@ route();
     for(const sd of (seed.patterns||[])){if(!sd.id.startsWith("pat-lutterloh"))continue;const cur=(db.local.patterns||{})[sd.id];
      if(cur&&cur.notes!==sd.notes&&/around 335 to 341|look like Supplement 329|haven.t guessed what it means|Feb 2023\)\. So the book|Nov 2023\)\. So the book|Aug 2023\)\. So the book|Counting four supplements a year|Lutterloh key: VV dress/.test(cur.notes||"")){const nd={...cur,notes:sd.notes,updatedAt:sd.updatedAt};await IDB.put("docs",nd,"patterns/"+sd.id);db.local.patterns[sd.id]=nd}}
   }catch(_){}
+  try{S.sug=(await (await fetch("data/suggest.json",{cache:"no-cache"})).json()).items||{}}catch(_){S.sug={}}
   try{const tl=await (await fetch("data/threadloop.json",{cache:"no-cache"})).json();db.base.threadloop={};tl.docs.forEach(({id,...d})=>db.base.threadloop[id]=d)}catch(_){S.tlFail=true}
   let rT;const soon=()=>{clearTimeout(rT);rT=setTimeout(()=>{if(!S.form)render()},40)};
   ["todos","makes","alterations","tips","fitting","inspo","patterns","fabrics","notions","machines","settings","threadloop"].forEach(c=>db.collection(c).onSnapshot(snap=>{
