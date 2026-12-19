@@ -15338,8 +15338,8 @@
    "status": "Owned",
    "format": "PDF",
    "where": "OneDrive > KT Personal > Sewing > Patterns > Tops",
-   "notes": "Locker Loop shirt. Your instructions file is empty (0 bytes), so no details yet.\n\nOn your PC: Tops (added 19 Dec 2026).",
-   "tags": "shirt, top"
+   "notes": "[From your PDF] Locker Loop Shirt: oversized menswear-inspired button-up shirt, designed for mixing prints (colour-blocked fronts, back and sleeves), with a locker loop at the back, enlarged plackets, chest pocket, collar and long sleeves with cuffs. No bust shaping; drafted for 170 cm, B cup. Ease: bust 40 cm, waist 56 cm, hip 30 cm; size by bust and adjust ease rather than sizing down. A0, A4/US Letter and projector files with size layers. Intermediate [Web source: MaaiDesign listing].\n\nOn your PC: Patterns > Tops > Gracie Steel Locker Loop PDF Sewing Pattern. The file 'Locker Loop Shirt Instructions Gracie Steel.pdf' is empty (0 bytes) and can be deleted; 'Locker Loop Shirt Instructions.pdf' is the good one.",
+   "tags": "shirt, button up, oversized, collar, long sleeves, cuffs, chest pocket, locker loop, colour block, woven"
   },
   {
    "id": "pat-pc-gracie-steel-patterns-darling-dress",
@@ -15692,6 +15692,19 @@
    "where": "OneDrive > KT Personal > Sewing > Patterns > Blocks (zip)",
    "notes": "[From your PDF] The Sweetheart Bodice master draft (block + pattern), one size (107 cm bust, 79 cm waist).\n\nOn your PC: Blocks (zip) (added 19 Dec 2026).",
    "tags": "block, bodice, sweetheart, sloper"
+  },
+  {
+   "id": "pat-pc-gracie-steel-patterns-quin-cowl",
+   "name": "Quin Cowl",
+   "designer": "Gracie Steel Patterns",
+   "garment": "Top / tee",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Tops > Quin Cowl Update 2022",
+   "notes": "[From your PDF] Quin Cowl (2022 update): bias-cut cowl-neck top. View A has a tie-back neck; View B has a dramatic open back with a button at the neck. Advanced beginner/intermediate. Sizes A–J to BS EN 13402-3. Fabric: silk, crepe, satin-back crepe, viscose, charmeuse, crepe de Chine, georgette, rayon blends, chiffon; stretch knits also work cut on the straight grain. Notions: microtex needle, optional buttons, 2 strips 4×18 cm lightweight fusible interfacing (View A). Side seams in a narrow zigzag so the bias can stretch; mark notches rather than cutting them. A4, A0 and projector (colour and black & white).\n\nOn your PC: Patterns > Tops > Quin Cowl Update 2022 (added 20 Dec 2026).",
+   "tags": "top, cowl neck, bias cut, silk, satin, open back, backless, tie back, sleeveless, woven",
+   "createdAt": 1797719900000,
+   "updatedAt": 1797719900000
   }
  ],
  "todos": [
