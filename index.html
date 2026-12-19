@@ -439,7 +439,7 @@ function setTL(docs){const items=[];let meta=null,vals=null;const tagDocs=[];let
     items.forEach(x=>{const r=rows[x.o];if(!r)return;const [t,dd,f]=r.split("|").map(z=>z?z.split(".").map(Number):[]);
       x.tg={t:t.map(k=>vals.t[k]).filter(Boolean),d:dd.map(k=>vals.d[k]).filter(Boolean),f:f.map(k=>vals.f[k]).filter(Boolean)};
       x.tagText=[...x.tg.t,...x.tg.d.map(z=>z[0]),...x.tg.f].join(" ")})}
-  S.tlTagged=!!vals;items.sort((a,b)=>a.d.localeCompare(b.d,undefined,{sensitivity:"base"})||a.n.localeCompare(b.n,undefined,{numeric:true,sensitivity:"base"}));S.tl=items;S.tlMeta=meta;refreshPatDL()}
+  S.tlTagged=!!vals;applyTln(items);items.sort((a,b)=>a.d.localeCompare(b.d,undefined,{sensitivity:"base"})||a.n.localeCompare(b.n,undefined,{numeric:true,sensitivity:"base"}));S.tl=items;S.tlMeta=meta;refreshPatDL()}
 function refreshPatDL(){let dl=document.getElementById("dl-pat");if(!dl){dl=document.createElement("datalist");dl.id="dl-pat";document.body.appendChild(dl)}dl.innerHTML=allPatterns().map(p=>`<option value="${esc(patLabel(p))}">`).join("")}
 async function adoptTL(slug){const existing=S.patterns.find(p=>p.tlSlug===slug);if(existing)return existing.id;const x=S.tl.find(t=>t.s===slug);if(!x)return null;const id="tl-"+slug.slice(0,180);
   const o={name:x.n,designer:x.d,garment:x.t.split("|")[0]||"",status:x.w?"Wishlist":"Owned",threadloop:tlUrl(slug),tlSlug:slug,createdAt:Date.now(),updatedAt:Date.now()};if(/Free/.test(x.f))o.tags="Free";
@@ -761,6 +761,7 @@ function detail(col,id){const x=byId(col,id);if(!x)return;const sch=SCHEMA[col];
   ${col==="makes"?`<button class="btn" data-act="dupe" data-id="${x.id}">Make it again</button>`:""}</div>
   </div>`)}
 
+function applyTln(items){const n=S.tln;if(!n||!items)return;items.forEach(x=>{const z=n[x.s];if(!z||x.tn)return;x.tn=z;x.tagText=[x.tagText||"",(z.k||[]).join(" "),z.l||"",z.ft||"",z.fs||""].join(" ")})}
 function tlDetail(slug){const x=S.tl.find(t=>t.s===slug);if(!x)return;
   const th=tlThumb(x);
   openSheet(`<div class="bar"><h2>${esc(x.n)}</h2><button class="btn small" data-act="close">Close</button></div><div class="stack" style="gap:16px">
@@ -768,6 +769,7 @@ function tlDetail(slug){const x=S.tl.find(t=>t.s===slug);if(!x)return;
   <dl class="kv"><dt>Designer</dt><dd>${esc(x.d)}</dd>${x.t?`<dt>Type</dt><dd>${esc(x.t.replace(/\|/g,", "))}</dd>`:""}<dt>Status</dt><dd>${x.w?"Threadloop wishlist":"In your Threadloop stash"}</dd>
   ${x.tg&&x.tg.f.length?`<dt>Fabric</dt><dd>${esc(x.tg.f.join(", "))}</dd>`:""}${x.tg&&x.tg.t.length?`<dt>Pattern types</dt><dd>${esc(x.tg.t.join(", "))}</dd>`:""}
   ${x.tg&&x.tg.d.length?(()=>{const g={};x.tg.d.forEach(([l,gr])=>(g[gr]=g[gr]||[]).push(l));return Object.entries(g).map(([gr,ls])=>`<dt>${esc(gr)}</dt><dd>${esc(ls.join(", "))}</dd>`).join("")})():""}
+  ${x.tn&&x.tn.k&&x.tn.k.length?`<dt>Design details</dt><dd>${esc(x.tn.k.join(", "))} <span class="muted" style="font-size:12px">(picked out of the Threadloop description)</span></dd>`:""}${x.tn&&x.tn.l?`<dt>Sewing level</dt><dd>${esc(x.tn.l)}</dd>`:""}${x.tn&&x.tn.ft&&!(x.tg&&x.tg.f.length)?`<dt>Fabric type</dt><dd>${esc(x.tn.ft)}</dd>`:""}${x.tn&&x.tn.fs?`<dt>Fabric suggestions</dt><dd>${esc(x.tn.fs)}</dd>`:""}
   ${/Free/.test(x.f)?`<dt>Price</dt><dd>Free pattern</dd>`:""}${/Unavailable/.test(x.f)?`<dt>Availability</dt><dd>Marked unavailable / out of print on Threadloop</dd>`:""}</dl>
   <div><a class="btn" href="${esc(tlUrl(x.s))}" target="_blank" rel="noopener">Open in Threadloop ↗</a></div>
   <p class="muted" style="margin:0;font-size:14px">Add your own notes (your size, adjustments, where the file lives) and it becomes a full pattern in your library, linked back to Threadloop.</p>
@@ -1182,6 +1184,7 @@ route();
      if(cur&&/Details not yet filled in/.test(cur.notes||"")&&!/Details not yet filled in/.test(sd.notes||"")){const nd={...cur,notes:sd.notes,tags:sd.tags,designer:sd.designer};await IDB.put("docs",nd,"patterns/"+sd.id);db.local.patterns[sd.id]=nd}}
   }catch(_){}
   try{S.sug=(await (await fetch("data/suggest.json",{cache:"no-cache"})).json()).items||{}}catch(_){S.sug={}}
+  try{S.tln=(await (await fetch("data/tlnotes.json",{cache:"no-cache"})).json()).items||{};applyTln(S.tl)}catch(_){S.tln={}}
   try{const tl=await (await fetch("data/threadloop.json",{cache:"no-cache"})).json();db.base.threadloop={};tl.docs.forEach(({id,...d})=>db.base.threadloop[id]=d)}catch(_){S.tlFail=true}
   let rT;const soon=()=>{clearTimeout(rT);rT=setTimeout(()=>{if(!S.form)render()},40)};
   ["todos","makes","alterations","tips","fitting","inspo","patterns","fabrics","notions","machines","settings","threadloop"].forEach(c=>db.collection(c).onSnapshot(snap=>{
