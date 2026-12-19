@@ -9565,8 +9565,8 @@
    "format": "PDF",
    "sizeRange": "EU 34–56",
    "link": "https://vintagebambi.com/products/olivia-top-sewingpattern-english",
-   "notes": "Simple sleeveless top, double layered (self-lined) for opacity and a clean finish. Neckline can be changed, e.g. to a V neck. Described as easy to sew. A4 and A0 files, illustrated instructions; video instructions on Instagram and TikTok. €4.93 (on sale from €6.49). Fabric, yardage and notions aren't listed on the page.\n\n[Web source] Details from the designer's page, 13 Dec 2026.",
-   "tags": "sleeveless, self-lined, double layer, V neck option, easy",
+   "notes": "[From your PDF] Olivia Top (vintageBambi): close-fitting sleeveless top, fully self-lined (front and back each cut 2 on the fold, sewn as a double layer with the burrito method), lower scoop neckline at the front, higher back neckline. Must be stretch fabric: jersey (cotton, viscose, rib, modal), cotton-spandex, stretch cotton with 3% or more elastane, or sports jersey. EU sizes 34–56; runs small, and the designer sizes down one or two in very stretchy fabric. Fabric at 140 cm wide: 1.10 m (34), 1.20 m (40), 1.30 m (46–50), 1.40 m (56). 1 cm seam allowance included, 2 cm hem; hem with a twin needle. Easy to change to a V-neck or deeper scoop, or to crop or lengthen. Sleeve add-on sold separately. A4 and A0 with size layers; English and German instructions.\n\nOn your PC: Downloads > olivia lined tank (instructions EN + DE).\n\nSimple sleeveless top, double layered (self-lined) for opacity and a clean finish. Neckline can be changed, e.g. to a V neck. Described as easy to sew. A4 and A0 files, illustrated instructions; video instructions on Instagram and TikTok. €4.93 (on sale from €6.49). Fabric, yardage and notions aren't listed on the page.\n\n[Web source] Details from the designer's page, 13 Dec 2026.",
+   "tags": "top, tank, sleeveless, fitted, self-lined, double layer, scoop neck, v-neck option, knit, stretch, jersey, easy",
    "createdAt": 1795700000000,
    "updatedAt": 1795700000000,
    "photos": [
@@ -9584,15 +9584,16 @@
    "format": "PDF",
    "link": "https://sewingandthecity.mvsite.app/products/courses/view/1140241",
    "free": true,
-   "notes": "A-line pullover top and dress. Pleated raglan sleeves with the fullness gathered into an inner lining, neck facing, keyhole button closure at the back, optional bow trim. Comes with a 2-lesson sewing tutorial. Free download from the members' area. Sizes and fabrics aren't listed on the page.\n\n[Web source] Details from the designer's page, 13 Dec 2026.",
-   "tags": "A-line, raglan sleeve, pleated sleeve, keyhole back, bow, top and dress, free",
+   "notes": "[From your PDF] The Manhattan (Sewing and the City): easy-fitting A-line pullover. View A top hems at the hip; View B dress hems above the knee and has side-seam pockets. Pleated raglan sleeves with the fullness gathered into an inner sleeve lining, neck facing, keyhole back with a button loop and one 9 mm shank button, optional grosgrain bow on a brooch pin. Sizes US 2–20 (bust 81–124 cm). Fabric: light to medium wovens with some body: cotton lawn, poplin, cotton/poly, lightweight tweed, chambray, linen. View A about 1.6–2.1 m at 152 cm wide (2–2.8 m at 114 cm); View B about 1.8–2.1 m at 152 cm (2.3–2.8 m at 114 cm). 0.25 m lightweight fusible interfacing. 16 mm seam allowance. Pieces: front, back, sleeve, sleeve lining, neck facing, pocket (B). Video tutorial for the sleeve lining.\n\nOn your PC: Downloads > Manhattan dress.\n\nA-line pullover top and dress. Pleated raglan sleeves with the fullness gathered into an inner lining, neck facing, keyhole button closure at the back, optional bow trim. Comes with a 2-lesson sewing tutorial. Free download from the members' area. Sizes and fabrics aren't listed on the page.\n\n[Web source] Details from the designer's page, 13 Dec 2026.",
+   "tags": "top, dress, a-line, raglan, pleated sleeve, gathered sleeve, lined sleeve, keyhole back, button loop, bow, pockets, woven, free",
    "createdAt": 1795699999999,
    "updatedAt": 1795699999999,
    "photos": [
     {
      "id": "https://s3.membervaultcdn.com/sewingandthecity/7_Membervault-Covers.png"
     }
-   ]
+   ],
+   "sizeRange": "US 2–20"
   },
   {
    "id": "pat-lutterloh-system",
