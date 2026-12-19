@@ -13780,6 +13780,586 @@
    "tags": "Lutterloh, Lutterloh 342, supplement 342, kids",
    "createdAt": 1796200600000,
    "updatedAt": 1796200600000
+  },
+  {
+   "id": "pat-sw-eartha-cowl-neck-knit-dress",
+   "name": "3289 | Eartha Cowl Neck Knit Dress",
+   "designer": "Seamwork",
+   "garment": "Dress",
+   "status": "Owned",
+   "format": "PDF",
+   "link": "https://www.seamwork.com/pdf-sewing-patterns/eartha-cowl-neck-knit-dress",
+   "free": false,
+   "where": "Seamwork catalogue: free for members, not yet added to your Seamwork library",
+   "notes": "Fitted silhouette, subtle A-line skirt, soft draped cowl neckline.\nSkill level: Advanced Beginner.\n\n[Web source] Seamwork pattern page, read 19 Dec 2026.",
+   "tags": "Seamwork, fitted silhouette, subtle A-line skirt, soft draped cowl neckline",
+   "photos": [
+    {
+     "id": "https://www.seamwork.com/media/products/3289/3289-137b810e-medium.jpg"
+    }
+   ],
+   "createdAt": 1797600000000,
+   "updatedAt": 1797600000000
+  },
+  {
+   "id": "pat-sw-evie-jacket-style-blouse",
+   "name": "3290 | Evie Jacket Style Blouse",
+   "designer": "Seamwork",
+   "garment": "Jacket / coat",
+   "status": "Owned",
+   "format": "PDF",
+   "link": "https://www.seamwork.com/pdf-sewing-patterns/evie-jacket-style-blouse",
+   "free": false,
+   "where": "Seamwork catalogue: free for members, not yet added to your Seamwork library",
+   "notes": "Relaxed fit, notched collar, adjustable waist tie.\nSkill level: Intermediate.\n\n[Web source] Seamwork pattern page, read 19 Dec 2026.",
+   "tags": "Seamwork, relaxed fit, notched collar, adjustable waist tie",
+   "photos": [
+    {
+     "id": "https://www.seamwork.com/media/products/3290/3290-7b658ad6-medium.jpg"
+    }
+   ],
+   "createdAt": 1797599999999,
+   "updatedAt": 1797599999999
+  },
+  {
+   "id": "pat-sw-eartha-cowl-neck-knit-top-bonus",
+   "name": "3289-BONUS | Eartha Cowl Neck Knit Top (bonus)",
+   "designer": "Seamwork",
+   "garment": "Top / tee",
+   "status": "Owned",
+   "format": "PDF",
+   "link": "https://www.seamwork.com/pdf-sewing-patterns/eartha-cowl-neck-knit-top-bonus",
+   "free": false,
+   "where": "Seamwork catalogue: free for members, not yet added to your Seamwork library",
+   "notes": "Fitted, deeper neckline, dramatic draped cowl.\nSkill level: Advanced Beginner.\n\n[Web source] Seamwork pattern page, read 19 Dec 2026.",
+   "tags": "Seamwork, fitted, deeper neckline, dramatic draped cowl",
+   "photos": [
+    {
+     "id": "https://www.seamwork.com/media/products/3289-bonus/3289-BONUS-7a84cb0d-medium.jpg"
+    }
+   ],
+   "createdAt": 1797599999998,
+   "updatedAt": 1797599999998
+  },
+  {
+   "id": "pat-sw-linnea-lined-hooded-scarf",
+   "name": "0008 | Linnea Lined Hooded Scarf",
+   "designer": "Seamwork",
+   "garment": "Other",
+   "status": "Owned",
+   "format": "PDF",
+   "link": "https://www.seamwork.com/pdf-sewing-patterns/linnea-lined-hooded-scarf",
+   "free": false,
+   "where": "Seamwork catalogue: free for members, not yet added to your Seamwork library",
+   "notes": "Shaped hood, long neck tie, fully lined.\nSkill level: Beginner.\n\n[Web source] Seamwork pattern page, read 19 Dec 2026.",
+   "tags": "Seamwork, shaped hood, long neck tie, fully lined",
+   "photos": [
+    {
+     "id": "https://www.seamwork.com/media/products/0008/0008-fe18d32b-medium.jpg"
+    }
+   ],
+   "createdAt": 1797599999997,
+   "updatedAt": 1797599999997
+  },
+  {
+   "id": "pat-sw-cypress-chevron-yoke-blouse",
+   "name": "3287 | Cypress Chevron Yoke Blouse",
+   "designer": "Seamwork",
+   "garment": "Shirt / blouse",
+   "status": "Owned",
+   "format": "PDF",
+   "link": "https://www.seamwork.com/pdf-sewing-patterns/cypress-chevron-yoke-blouse",
+   "free": false,
+   "where": "Seamwork catalogue: free for members, not yet added to your Seamwork library",
+   "notes": "Gathered sleeves, notched neckline, vintage-inspired details.\nSkill level: Intermediate.\n\n[Web source] Seamwork pattern page, read 19 Dec 2026.",
+   "tags": "Seamwork, gathered sleeves, notched neckline, vintage-inspired details",
+   "photos": [
+    {
+     "id": "https://www.seamwork.com/media/products/3287/3287-1e293a70-medium.jpg"
+    }
+   ],
+   "createdAt": 1797599999996,
+   "updatedAt": 1797599999996
+  },
+  {
+   "id": "pat-sw-lansbury-classic-trench-coat",
+   "name": "3288 | Lansbury Classic Trench Coat",
+   "designer": "Seamwork",
+   "garment": "Jacket / coat",
+   "status": "Owned",
+   "format": "PDF",
+   "link": "https://www.seamwork.com/pdf-sewing-patterns/lansbury-classic-trench-coat",
+   "free": false,
+   "where": "Seamwork catalogue: free for members, not yet added to your Seamwork library",
+   "notes": "Double-breasted front, adjustable belt, classic details.\nSkill level: Advanced.\n\n[Web source] Seamwork pattern page, read 19 Dec 2026.",
+   "tags": "Seamwork, double-breasted front, adjustable belt, classic details",
+   "photos": [
+    {
+     "id": "https://www.seamwork.com/media/products/3288/3288-794a4cdd-medium.jpg"
+    }
+   ],
+   "createdAt": 1797599999995,
+   "updatedAt": 1797599999995
+  },
+  {
+   "id": "pat-sw-cypress-tie-neck-blouse-bonus",
+   "name": "3287-BONUS | Cypress Tie Neck Blouse (bonus)",
+   "designer": "Seamwork",
+   "garment": "Shirt / blouse",
+   "status": "Owned",
+   "format": "PDF",
+   "link": "https://www.seamwork.com/pdf-sewing-patterns/cypress-tie-neck-blouse-bonus",
+   "free": false,
+   "where": "Seamwork catalogue: free for members, not yet added to your Seamwork library",
+   "notes": "Short sleeves, shaped yoke, neckline tie.\nSkill level: Intermediate.\n\n[Web source] Seamwork pattern page, read 19 Dec 2026.",
+   "tags": "Seamwork, short sleeves, shaped yoke, neckline tie",
+   "photos": [
+    {
+     "id": "https://www.seamwork.com/media/products/3287-bonus/3287-BONUS-9b5021b8-medium.jpg"
+    }
+   ],
+   "createdAt": 1797599999994,
+   "updatedAt": 1797599999994
+  },
+  {
+   "id": "pat-sw-grove-oversized-button-up-shirt",
+   "name": "3285 | Grove Oversized Button Up Shirt",
+   "designer": "Seamwork",
+   "garment": "Shirt / blouse",
+   "status": "Owned",
+   "format": "PDF",
+   "link": "https://www.seamwork.com/pdf-sewing-patterns/grove-oversized-button-up-shirt",
+   "free": false,
+   "where": "Seamwork catalogue: free for members, not yet added to your Seamwork library",
+   "notes": "Boxy fit, dropped shoulder, classic shirting details.\nSkill level: Intermediate.\n\n[Web source] Seamwork pattern page, read 19 Dec 2026.",
+   "tags": "Seamwork, boxy fit, dropped shoulder, classic shirting details",
+   "photos": [
+    {
+     "id": "https://www.seamwork.com/media/products/3285/3285-4425221f-medium.jpg"
+    }
+   ],
+   "createdAt": 1797599999993,
+   "updatedAt": 1797599999993
+  },
+  {
+   "id": "pat-sw-opal-blouson-cardigan",
+   "name": "3286 | Opal Blouson Cardigan",
+   "designer": "Seamwork",
+   "garment": "Cardigan / knitwear",
+   "status": "Owned",
+   "format": "PDF",
+   "link": "https://www.seamwork.com/pdf-sewing-patterns/opal-blouson-cardigan",
+   "free": false,
+   "where": "Seamwork catalogue: free for members, not yet added to your Seamwork library",
+   "notes": "Dolman sleeves, fitted waistband, relaxed fit.\nSkill level: Intermediate.\n\n[Web source] Seamwork pattern page, read 19 Dec 2026.",
+   "tags": "Seamwork, dolman sleeves, fitted waistband, relaxed fit",
+   "photos": [
+    {
+     "id": "https://www.seamwork.com/media/products/3286/3286-74d9c9d2-medium.jpg"
+    }
+   ],
+   "createdAt": 1797599999992,
+   "updatedAt": 1797599999992
+  },
+  {
+   "id": "pat-sw-grove-hidden-button-placket-shirt-bonus",
+   "name": "3285-BONUS | Grove Hidden Button Placket Shirt (bonus)",
+   "designer": "Seamwork",
+   "garment": "Shirt / blouse",
+   "status": "Owned",
+   "format": "PDF",
+   "link": "https://www.seamwork.com/pdf-sewing-patterns/grove-hidden-button-placket-shirt-bonus",
+   "free": false,
+   "where": "Seamwork catalogue: free for members, not yet added to your Seamwork library",
+   "notes": "Oversized fit, classic collar, hidden placket.\nSkill level: Intermediate.\n\n[Web source] Seamwork pattern page, read 19 Dec 2026.",
+   "tags": "Seamwork, oversized fit, classic collar, hidden placket",
+   "photos": [
+    {
+     "id": "https://www.seamwork.com/media/products/3285-bonus/3285-BONUS-9bc5dc03-medium.jpg"
+    }
+   ],
+   "createdAt": 1797599999991,
+   "updatedAt": 1797599999991
+  },
+  {
+   "id": "pat-sw-moss-lined-boxy-vest",
+   "name": "3283 | Moss Lined Boxy Vest",
+   "designer": "Seamwork",
+   "garment": "Jacket / coat",
+   "status": "Owned",
+   "format": "PDF",
+   "link": "https://www.seamwork.com/pdf-sewing-patterns/moss-lined-boxy-vest",
+   "free": false,
+   "where": "Seamwork catalogue: free for members, not yet added to your Seamwork library",
+   "notes": "Bound edges, patch pocket, button or snap closure.\nSkill level: Advanced Beginner.\n\n[Web source] Seamwork pattern page, read 19 Dec 2026.",
+   "tags": "Seamwork, bound edges, patch pocket, button or snap closure",
+   "photos": [
+    {
+     "id": "https://www.seamwork.com/media/products/3283/3283-fe52cfb8-medium.jpg"
+    }
+   ],
+   "createdAt": 1797599999990,
+   "updatedAt": 1797599999990
+  },
+  {
+   "id": "pat-sw-vallie-high-waisted-straight-leg-jeans",
+   "name": "3284 | Vallie High Waisted Straight Leg Jeans",
+   "designer": "Seamwork",
+   "garment": "Jeans",
+   "status": "Owned",
+   "format": "PDF",
+   "link": "https://www.seamwork.com/pdf-sewing-patterns/vallie-high-waisted-straight-leg-jeans",
+   "free": false,
+   "where": "Seamwork catalogue: free for members, not yet added to your Seamwork library",
+   "notes": "Non-stretch denim, 1970s-inspired fit.\nSkill level: Intermediate.\n\n[Web source] Seamwork pattern page, read 19 Dec 2026.",
+   "tags": "Seamwork, non-stretch denim, 1970s-inspired fit",
+   "photos": [
+    {
+     "id": "https://www.seamwork.com/media/products/3284/3284-8946ddff-medium.jpg"
+    }
+   ],
+   "createdAt": 1797599999989,
+   "updatedAt": 1797599999989
+  },
+  {
+   "id": "pat-sw-moss-lined-tie-front-vest-bonus",
+   "name": "3283-BONUS | Moss Lined Tie Front Vest (bonus)",
+   "designer": "Seamwork",
+   "garment": "Jacket / coat",
+   "status": "Owned",
+   "format": "PDF",
+   "link": "https://www.seamwork.com/pdf-sewing-patterns/moss-lined-tie-front-vest-bonus",
+   "free": false,
+   "where": "Seamwork catalogue: free for members, not yet added to your Seamwork library",
+   "notes": "Boxy fit, bound edges, centre-front ties.\nSkill level: Advanced Beginner.\n\n[Web source] Seamwork pattern page, read 19 Dec 2026.",
+   "tags": "Seamwork, boxy fit, bound edges, centre-front ties",
+   "photos": [
+    {
+     "id": "https://www.seamwork.com/media/products/3283-bonus/3283-BONUS-4c3a8686-medium.jpg"
+    }
+   ],
+   "createdAt": 1797599999988,
+   "updatedAt": 1797599999988
+  },
+  {
+   "id": "pat-sw-cassis-sleeveless-button-front-top",
+   "name": "3281 | Cassis Sleeveless Button Front Top",
+   "designer": "Seamwork",
+   "garment": "Top / tee",
+   "status": "Owned",
+   "format": "PDF",
+   "link": "https://www.seamwork.com/pdf-sewing-patterns/cassis-sleeveless-button-front-top",
+   "free": false,
+   "where": "Seamwork catalogue: free for members, not yet added to your Seamwork library",
+   "notes": "Fitted bodice, square neckline, fully lined.\nSkill level: Advanced Beginner.\n\n[Web source] Seamwork pattern page, read 19 Dec 2026.",
+   "tags": "Seamwork, fitted bodice, square neckline, fully lined",
+   "photos": [
+    {
+     "id": "https://www.seamwork.com/media/products/3281/3281-d78e337f-medium.jpg"
+    }
+   ],
+   "createdAt": 1797599999987,
+   "updatedAt": 1797599999987
+  },
+  {
+   "id": "pat-sw-rosemary-sleeveless-gathered-dress",
+   "name": "3282 | Rosemary Sleeveless Gathered Dress",
+   "designer": "Seamwork",
+   "garment": "Dress",
+   "status": "Owned",
+   "format": "PDF",
+   "link": "https://www.seamwork.com/pdf-sewing-patterns/rosemary-sleeveless-gathered-dress",
+   "free": false,
+   "where": "Seamwork catalogue: free for members, not yet added to your Seamwork library",
+   "notes": "Paneled skirt, waist tie.\nSkill level: Advanced Beginner.\n\n[Web source] Seamwork pattern page, read 19 Dec 2026.",
+   "tags": "Seamwork, paneled skirt, waist tie",
+   "photos": [
+    {
+     "id": "https://www.seamwork.com/media/products/3282/3282-c42b8500-medium.jpg"
+    }
+   ],
+   "createdAt": 1797599999986,
+   "updatedAt": 1797599999986
+  },
+  {
+   "id": "pat-sw-rosemary-placket-front-dress-bonus",
+   "name": "3282-BONUS | Rosemary Placket Front Dress (bonus)",
+   "designer": "Seamwork",
+   "garment": "Dress",
+   "status": "Owned",
+   "format": "PDF",
+   "link": "https://www.seamwork.com/pdf-sewing-patterns/rosemary-placket-front-dress-bonus",
+   "free": false,
+   "where": "Seamwork catalogue: free for members, not yet added to your Seamwork library",
+   "notes": "Sleeveless, placket front, paneled skirt.\nSkill level: Advanced Beginner.\n\n[Web source] Seamwork pattern page, read 19 Dec 2026.",
+   "tags": "Seamwork, sleeveless, placket front, paneled skirt",
+   "photos": [
+    {
+     "id": "https://www.seamwork.com/media/products/3282-bonus/3282-BONUS-6f7007af-medium.jpg"
+    }
+   ],
+   "createdAt": 1797599999985,
+   "updatedAt": 1797599999985
+  },
+  {
+   "id": "pat-sw-marigold-gathered-tank-dress",
+   "name": "3279 | Marigold Gathered Tank Dress",
+   "designer": "Seamwork",
+   "garment": "Dress",
+   "status": "Owned",
+   "format": "PDF",
+   "link": "https://www.seamwork.com/pdf-sewing-patterns/marigold-gathered-tank-dress",
+   "free": false,
+   "where": "Seamwork catalogue: free for members, not yet added to your Seamwork library",
+   "notes": "Adjustable straps, pockets, breezy midi.\nSkill level: Advanced Beginner.\n\n[Web source] Seamwork pattern page, read 19 Dec 2026.",
+   "tags": "Seamwork, adjustable straps, pockets, breezy midi",
+   "photos": [
+    {
+     "id": "https://www.seamwork.com/media/products/3279/3279-ee019949-medium.jpg"
+    }
+   ],
+   "createdAt": 1797599999984,
+   "updatedAt": 1797599999984
+  },
+  {
+   "id": "pat-sw-dill-high-waisted-pleated-shorts",
+   "name": "3280 | Dill High Waisted Pleated Shorts",
+   "designer": "Seamwork",
+   "garment": "Shorts",
+   "status": "Owned",
+   "format": "PDF",
+   "link": "https://www.seamwork.com/pdf-sewing-patterns/dill-high-waisted-pleated-shorts",
+   "free": false,
+   "where": "Seamwork catalogue: free for members, not yet added to your Seamwork library",
+   "notes": "Tailored fit, front pleats, pockets, zip fly.\nSkill level: Intermediate.\n\n[Web source] Seamwork pattern page, read 19 Dec 2026.",
+   "tags": "Seamwork, tailored fit, front pleats, pockets, zip fly",
+   "photos": [
+    {
+     "id": "https://www.seamwork.com/media/products/3280/3280-3e6b352a-medium.jpg"
+    }
+   ],
+   "createdAt": 1797599999983,
+   "updatedAt": 1797599999983
+  },
+  {
+   "id": "pat-sw-marigold-back-tie-tank-dress-bonus",
+   "name": "3279-BONUS | Marigold Back Tie Tank Dress (bonus)",
+   "designer": "Seamwork",
+   "garment": "Dress",
+   "status": "Owned",
+   "format": "PDF",
+   "link": "https://www.seamwork.com/pdf-sewing-patterns/marigold-back-tie-tank-dress-bonus",
+   "free": false,
+   "where": "Seamwork catalogue: free for members, not yet added to your Seamwork library",
+   "notes": "Scoop back, adjustable straps, midi.\nSkill level: Advanced Beginner.\n\n[Web source] Seamwork pattern page, read 19 Dec 2026.",
+   "tags": "Seamwork, scoop back, adjustable straps, midi",
+   "photos": [
+    {
+     "id": "https://www.seamwork.com/media/products/3279-bonus/3279-BONUS-42823bf1-medium.jpg"
+    }
+   ],
+   "createdAt": 1797599999982,
+   "updatedAt": 1797599999982
+  },
+  {
+   "id": "pat-sw-beckett-jumpsuit-bonus",
+   "name": "3138-BONUS | Beckett Jumpsuit (bonus)",
+   "designer": "Seamwork",
+   "garment": "Jumpsuit",
+   "status": "Owned",
+   "format": "PDF",
+   "link": "https://www.seamwork.com/pdf-sewing-patterns/beckett-jumpsuit-bonus",
+   "free": false,
+   "where": "Seamwork catalogue: free for members, not yet added to your Seamwork library",
+   "notes": "Jumpsuit variation.\nSkill level: Intermediate.\n\n[Web source] Seamwork pattern page, read 19 Dec 2026.",
+   "tags": "Seamwork, jumpsuit variation",
+   "photos": [
+    {
+     "id": "https://www.seamwork.com/media/products/3138-bonus/3138-bonus-9ced2c34-medium.jpg"
+    }
+   ],
+   "createdAt": 1797599999981,
+   "updatedAt": 1797599999981
+  },
+  {
+   "id": "pat-sw-micah-dress-bonus",
+   "name": "3135-BONUS | Micah Dress (bonus)",
+   "designer": "Seamwork",
+   "garment": "Dress",
+   "status": "Owned",
+   "format": "PDF",
+   "link": "https://www.seamwork.com/pdf-sewing-patterns/micah-dress-bonus",
+   "free": false,
+   "where": "Seamwork catalogue: free for members, not yet added to your Seamwork library",
+   "notes": "Caftan variation.\nSkill level: Beginner.\n\n[Web source] Seamwork pattern page, read 19 Dec 2026.",
+   "tags": "Seamwork, caftan variation",
+   "photos": [
+    {
+     "id": "https://www.seamwork.com/media/products/3135-bonus/3135-bonus-09584636-medium.jpg"
+    }
+   ],
+   "createdAt": 1797599999980,
+   "updatedAt": 1797599999980
+  },
+  {
+   "id": "pat-sw-miller-shorts-bonus",
+   "name": "3112-BONUS | Miller Shorts (bonus)",
+   "designer": "Seamwork",
+   "garment": "Shorts",
+   "status": "Owned",
+   "format": "PDF",
+   "link": "https://www.seamwork.com/pdf-sewing-patterns/miller-shorts-bonus",
+   "free": false,
+   "where": "Seamwork catalogue: free for members, not yet added to your Seamwork library",
+   "notes": "Shorts variation.\nSkill level: Beginner.\n\n[Web source] Seamwork pattern page, read 19 Dec 2026.",
+   "tags": "Seamwork, shorts variation",
+   "photos": [
+    {
+     "id": "https://www.seamwork.com/media/products/3112-bonus/3112-bonus-933194f8-medium.jpg"
+    }
+   ],
+   "createdAt": 1797599999979,
+   "updatedAt": 1797599999979
+  },
+  {
+   "id": "pat-sw-crosby-swimsuit-bonus",
+   "name": "3109-BONUS | Crosby Swimsuit (bonus)",
+   "designer": "Seamwork",
+   "garment": "Swimwear",
+   "status": "Owned",
+   "format": "PDF",
+   "link": "https://www.seamwork.com/pdf-sewing-patterns/crosby-swimsuit-bonus",
+   "free": false,
+   "where": "Seamwork catalogue: free for members, not yet added to your Seamwork library",
+   "notes": "Swimsuit variation.\nSkill level: Advanced.\n\n[Web source] Seamwork pattern page, read 19 Dec 2026.",
+   "tags": "Seamwork, swimsuit variation",
+   "photos": [
+    {
+     "id": "https://www.seamwork.com/media/products/3109-bonus/3109-bonus-2a01009d-medium.jpg"
+    }
+   ],
+   "createdAt": 1797599999978,
+   "updatedAt": 1797599999978
+  },
+  {
+   "id": "pat-sw-rachel-top-bonus",
+   "name": "3097-BONUS | Rachel Top (bonus)",
+   "designer": "Seamwork",
+   "garment": "Top / tee",
+   "status": "Owned",
+   "format": "PDF",
+   "link": "https://www.seamwork.com/pdf-sewing-patterns/rachel-top-bonus",
+   "free": false,
+   "where": "Seamwork catalogue: free for members, not yet added to your Seamwork library",
+   "notes": "Shirt variation.\nSkill level: Advanced.\n\n[Web source] Seamwork pattern page, read 19 Dec 2026.",
+   "tags": "Seamwork, shirt variation",
+   "photos": [
+    {
+     "id": "https://www.seamwork.com/media/products/3097-bonus/3097-bonus-7e7bbe2d-medium.jpg"
+    }
+   ],
+   "createdAt": 1797599999977,
+   "updatedAt": 1797599999977
+  },
+  {
+   "id": "pat-sw-christina-skirt-bonus",
+   "name": "3090-BONUS | Christina Skirt (bonus)",
+   "designer": "Seamwork",
+   "garment": "Skirt",
+   "status": "Owned",
+   "format": "PDF",
+   "link": "https://www.seamwork.com/pdf-sewing-patterns/christina-skirt-bonus",
+   "free": false,
+   "where": "Seamwork catalogue: free for members, not yet added to your Seamwork library",
+   "notes": "Skirt variation.\nSkill level: Advanced Beginner.\n\n[Web source] Seamwork pattern page, read 19 Dec 2026.",
+   "tags": "Seamwork, skirt variation",
+   "photos": [
+    {
+     "id": "https://www.seamwork.com/media/products/3090-bonus/3090-bonus-4a1fa8ee-medium.jpg"
+    }
+   ],
+   "createdAt": 1797599999976,
+   "updatedAt": 1797599999976
+  },
+  {
+   "id": "pat-sw-heidi-shorts-bonus",
+   "name": "3086-BONUS | Heidi Shorts (bonus)",
+   "designer": "Seamwork",
+   "garment": "Shorts",
+   "status": "Owned",
+   "format": "PDF",
+   "link": "https://www.seamwork.com/pdf-sewing-patterns/heidi-shorts-bonus",
+   "free": false,
+   "where": "Seamwork catalogue: free for members, not yet added to your Seamwork library",
+   "notes": "Shorts variation.\nSkill level: Advanced Beginner.\n\n[Web source] Seamwork pattern page, read 19 Dec 2026.",
+   "tags": "Seamwork, shorts variation",
+   "photos": [
+    {
+     "id": "https://www.seamwork.com/media/products/3086-bonus/3086-bonus-48157730-medium.jpg"
+    }
+   ],
+   "createdAt": 1797599999975,
+   "updatedAt": 1797599999975
+  },
+  {
+   "id": "pat-sw-skipper-sweatshirt-dress-bonus",
+   "name": "3075-BONUS | Skipper Sweatshirt Dress (bonus)",
+   "designer": "Seamwork",
+   "garment": "Dress",
+   "status": "Owned",
+   "format": "PDF",
+   "link": "https://www.seamwork.com/pdf-sewing-patterns/skipper-sweatshirt-dress-bonus",
+   "free": false,
+   "where": "Seamwork catalogue: free for members, not yet added to your Seamwork library",
+   "notes": "Sweatshirt dress.\nSkill level: Advanced Beginner.\n\n[Web source] Seamwork pattern page, read 19 Dec 2026.",
+   "tags": "Seamwork, sweatshirt dress",
+   "photos": [
+    {
+     "id": "https://www.seamwork.com/media/products/3075-bonus/3075-bonus-71fcb81a-medium.jpg"
+    }
+   ],
+   "createdAt": 1797599999974,
+   "updatedAt": 1797599999974
+  },
+  {
+   "id": "pat-sw-tessa-jeans-bonus",
+   "name": "3068-BONUS | Tessa Jeans (bonus)",
+   "designer": "Seamwork",
+   "garment": "Jeans",
+   "status": "Owned",
+   "format": "PDF",
+   "link": "https://www.seamwork.com/pdf-sewing-patterns/tessa-jeans-bonus",
+   "free": false,
+   "where": "Seamwork catalogue: free for members, not yet added to your Seamwork library",
+   "notes": "Jeans variation.\nSkill level: Intermediate.\n\n[Web source] Seamwork pattern page, read 19 Dec 2026.",
+   "tags": "Seamwork, jeans variation",
+   "photos": [
+    {
+     "id": "https://www.seamwork.com/media/products/3068-bonus/3068-bonus-b105216b-medium.jpg"
+    }
+   ],
+   "createdAt": 1797599999973,
+   "updatedAt": 1797599999973
+  },
+  {
+   "id": "pat-sw-monroe-pants-bonus",
+   "name": "3049-BONUS | Monroe Pants (bonus)",
+   "designer": "Seamwork",
+   "garment": "Pants / trousers",
+   "status": "Owned",
+   "format": "PDF",
+   "link": "https://www.seamwork.com/pdf-sewing-patterns/monroe-pants-bonus",
+   "free": false,
+   "where": "Seamwork catalogue: free for members, not yet added to your Seamwork library",
+   "notes": "Pants.\nSkill level: Intermediate.\n\n[Web source] Seamwork pattern page, read 19 Dec 2026.",
+   "tags": "Seamwork, pants",
+   "photos": [
+    {
+     "id": "https://www.seamwork.com/media/products/3049-bonus/3049-bonus-219ea255-medium.jpg"
+    }
+   ],
+   "createdAt": 1797599999972,
+   "updatedAt": 1797599999972
   }
  ],
  "todos": [
