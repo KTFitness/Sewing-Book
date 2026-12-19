@@ -1177,6 +1177,9 @@ route();
     /* One-off: refresh the Lutterloh book note if it still has the old supplement guess. */
     for(const sd of (seed.patterns||[])){if(!sd.id.startsWith("pat-lutterloh"))continue;const cur=(db.local.patterns||{})[sd.id];
      if(cur&&cur.notes!==sd.notes&&/around 335 to 341|look like Supplement 329|haven.t guessed what it means|Feb 2023\)\. So the book|Nov 2023\)\. So the book|Aug 2023\)\. So the book|Counting four supplements a year|Lutterloh key: VV dress/.test(cur.notes||"")){const nd={...cur,notes:sd.notes,updatedAt:sd.updatedAt};await IDB.put("docs",nd,"patterns/"+sd.id);db.local.patterns[sd.id]=nd}}
+    /* One-off: fill in notes/tags/designer for the PC patterns added with placeholder notes. */
+    for(const sd of (seed.patterns||[])){if(!sd.id.startsWith("pat-pc-"))continue;const cur=(db.local.patterns||{})[sd.id];
+     if(cur&&/Details not yet filled in/.test(cur.notes||"")&&!/Details not yet filled in/.test(sd.notes||"")){const nd={...cur,notes:sd.notes,tags:sd.tags,designer:sd.designer};await IDB.put("docs",nd,"patterns/"+sd.id);db.local.patterns[sd.id]=nd}}
   }catch(_){}
   try{S.sug=(await (await fetch("data/suggest.json",{cache:"no-cache"})).json()).items||{}}catch(_){S.sug={}}
   try{const tl=await (await fetch("data/threadloop.json",{cache:"no-cache"})).json();db.base.threadloop={};tl.docs.forEach(({id,...d})=>db.base.threadloop[id]=d)}catch(_){S.tlFail=true}
