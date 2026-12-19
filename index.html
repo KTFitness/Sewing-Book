@@ -192,6 +192,7 @@ ol.steps li{padding-left:4px;line-height:1.45}
 .bar b{font-family:var(--mono);font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
 .statgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
 .statgrid .n{font-family:var(--mono);font-size:22px;font-variant-numeric:tabular-nums}
+.rowsec{border:1px solid var(--line,#ddd);border-radius:10px;padding:10px 12px}.rowsec>summary{cursor:pointer;font-weight:600}.vcard{border:1px solid var(--line,#ddd);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}.fitph img,.fitph video{max-width:100%;max-height:260px;border-radius:8px}.cuttab{width:100%;border-collapse:collapse;font-size:14px}.cuttab th,.cuttab td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line,#ddd)}
 .minirow{display:grid;grid-template-columns:1fr 7em auto;gap:8px;align-items:end}
 .costtable{display:grid;grid-template-columns:1fr auto;gap:4px 14px;font-size:14px}
 .costtable .amt{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
@@ -268,6 +269,9 @@ const SCHEMA={
   {k:"garment",l:"Garment type",t:"datalist",o:GARMENTS},
   {k:"patternId",l:"Pattern",t:"patpick"},
   {k:"size",l:"Size cut",t:"text",ph:"e.g. 12, graded to 14 at hip"},
+  {k:"inspoLinks",t:"rows",l:"Research & concept"},
+  {k:"versions",t:"rows",l:"Pattern versions"},
+  {k:"cutlist",t:"rows",l:"Cutting list"},
   {h:"Fabric"},
   {k:"fabricId",l:"From my stash",t:"ref",ref:"fabrics"},
   {k:"fabricType",l:"Fabric type",t:"datalist",o:FABRICS},
@@ -282,6 +286,7 @@ const SCHEMA={
   {k:"notions",t:"notions"},
   {h:"Notes"},
   {k:"construction",l:"Construction notes",t:"textarea",ph:"Order of construction, what worked, finishes used"},
+  {k:"fittings",t:"rows",l:"Fitting log"},
   {k:"fit",l:"Fit & alterations",t:"textarea",ph:"FBA, swayback, length changes…"},
   {k:"nextTime",l:"Next time I would…",t:"textarea"},
   {k:"rating",l:"How happy are you with it?",t:"rating"},
@@ -441,6 +446,40 @@ async function adoptTL(slug){const existing=S.patterns.find(p=>p.tlSlug===slug);
   await S.db.collection("patterns").doc(id).set(o);S.patterns=[...S.patterns,{id,...o}];return id}
 async function resolvePat(label){label=String(label||"").trim();if(!label)return"";const own=S.patterns.find(p=>patLabel(p)===label||p.name===label);if(own)return own.id;const t=S.tl.find(x=>patLabel({n:x.n,d:x.d})===label);if(t)return await adoptTL(t.s);return null}
 const costTotal=m=>(m.costs||[]).reduce((t,c)=>t+money(c.amount),0)||money(m.cost);
+const ROWDEFS={
+ inspoLinks:{add:"+ Link inspo",hint:"Link the inspo this make is based on, and note what you're changing from the pattern.",note:["concept","My concept / changes from the pattern","e.g. Pattern A bodice with the sleeve from the inspo pic, lengthened to midi"],fields:[["inspoId","Inspo","inspopick"],["note","What I'm taking from it","text","e.g. Neckline and sleeve"]]},
+ versions:{add:"+ Add version",hint:"Each time you change the pattern: v01, v02… and what changed. Fittings can link to a version.",fields:[["v","Version","text","v01"],["date","Date","date"],["changed","What changed","textarea","e.g. Rotated sleeve 1 cm forward, added 1.5 cm FBA"],["file","Where it lives","text","e.g. Traced on Swedish paper, in Patterns\\Tops"]]},
+ cutlist:{add:"+ Add piece",hint:"One row per pattern piece. Handy for Lutterloh and self-drafted patterns that don't give you one.",fields:[["piece","Piece","text","e.g. Front"],["qty","Cut","text","e.g. 2"],["how","How","select",["","On fold","Mirrored pair","Single","Bias"]],["fabric","Fabric","select",["","Main","Contrast","Lining","Interfacing"]],["fuse","Interface","select",["","Yes","No","Partial"]]]},
+ fittings:{add:"+ Add fitting",hint:"One row per toile or try-on: what you saw, what you'll change. Link it to the pattern version you were wearing.",fields:[["name","Fitting","text","e.g. First toile"],["date","Date","date"],["version","Pattern version","verpick"],["photo","Photo","photopick"],["obs","What I saw","textarea","e.g. Sleeve hangs behind the arm"],["try","Change to try","textarea","e.g. Rotate sleeve forward 1 cm"],["result","Result","text","e.g. Fixed in v02"]]}};
+const ROWKEYS=Object.keys(ROWDEFS);
+function rowsBlock(k,rows,extra){const d=ROWDEFS[k],f=SCHEMA.makes.find(z=>z.k===k);const n=(rows||[]).length+(extra?1:0);
+  return `<details class="rowsec" data-rows="${k}" style="grid-column:1/-1" ${n?"open":""}><summary>${esc(f.l)}<span class="muted" data-rcount> ${rows&&rows.length?"("+rows.length+")":""}</span></summary>
+  <div class="stack" style="margin-top:8px"><div class="muted" style="font-size:13px">${esc(d.hint)}</div>${d.note?`<div class="f"><label for="f-${d.note[0]}">${esc(d.note[1])}</label><textarea id="f-${d.note[0]}" name="${d.note[0]}" placeholder="${esc(d.note[2])}">${esc((S.form&&S.form.data[d.note[0]])||"")}</textarea></div>`:""}
+  <div class="stack" id="rows-${k}"></div><div><button type="button" class="btn small" data-act="rowadd" data-k="${k}">${esc(d.add)}</button></div></div></details>`}
+function rowField(k,[fk,l,t,ph],v,i){const a=`data-r="${fk}"`;let h;
+  if(t==="textarea")h=`<textarea ${a} placeholder="${esc(ph||"")}" style="min-height:60px">${esc(v||"")}</textarea>`;
+  else if(t==="date")h=`<input type="date" ${a} value="${esc(v||"")}">`;
+  else if(t==="select")h=`<select ${a}>${ph.map(o=>`<option ${o===(v||"")?"selected":""} value="${esc(o)}">${esc(o||"—")}</option>`).join("")}</select>`;
+  else if(t==="inspopick")h=`<select ${a}><option value="">Choose…</option>${[...S.inspo].sort((x,y)=>title("inspo",x).localeCompare(title("inspo",y))).map(x=>`<option value="${x.id}" ${x.id===v?"selected":""}>${esc(title("inspo",x))}</option>`).join("")}</select>`;
+  else if(t==="verpick"){const vs=(S.form.rows.versions||[]).map(z=>z.v).filter(Boolean);h=`<select ${a}><option value="">—</option>${[...new Set([...vs,...(v?[v]:[])])].map(z=>`<option ${z===v?"selected":""}>${esc(z)}</option>`).join("")}</select>`}
+  else if(t==="photopick"){const ps=S.form.photos.filter(p=>!p.v);h=`<select ${a}><option value="">None</option>${ps.map((p,j)=>`<option value="${esc(p.id)}" ${p.id===v?"selected":""}>Photo ${j+1}</option>`).join("")}</select>`}
+  else h=`<input ${a} value="${esc(v||"")}" placeholder="${esc(ph||"")}">`;
+  const wide=t==="textarea"||fk==="note"||fk==="changed"||fk==="file"||fk==="inspoId";
+  return `<div class="f" style="${wide?"grid-column:1/-1":""}"><label>${esc(l)}</label>${h}</div>`}
+function drawRows(k){const w=$("#rows-"+k);if(!w)return;const d=ROWDEFS[k];
+  w.innerHTML=(S.form.rows[k]||[]).map((r,i)=>`<div class="setrow rrow" data-i="${i}"><div class="fgrid">${d.fields.map(f=>rowField(k,f,r[f[0]],i)).join("")}</div><div class="row" style="justify-content:flex-end"><button type="button" class="btn small danger" data-act="rowdel" data-k="${k}" data-i="${i}">Remove</button></div></div>`).join("");
+  const c=w.closest("details")?.querySelector("[data-rcount]");if(c)c.textContent=S.form.rows[k].length?" ("+S.form.rows[k].length+")":""}
+function readRowsK(k){const w=$("#rows-"+k);if(!w)return S.form.rows[k]||[];return [...w.querySelectorAll(".rrow")].map(r=>{const o={};r.querySelectorAll("[data-r]").forEach(i=>{if(i.value.trim())o[i.dataset.r]=i.value.trim()});return o})}
+function readAllRows(){if(!S.form._rd)return;ROWKEYS.forEach(k=>{if($("#rows-"+k))S.form.rows[k]=readRowsK(k)})}
+function drawAllRows(){ROWKEYS.forEach(drawRows);S.form._rd=1}
+function rowsDetail(x){let h="";const ph=id=>{const p=(x.photos||[]).find(z=>z.id===id);return p?`<div class="fitph">${media(p)}</div>`:""};
+  const ins=(x.inspoLinks||[]).map(r=>{const i=byId("inspo",r.inspoId);return i?`<button class="li" data-act="open" data-col="inspo" data-id="${i.id}">${firstPhoto(i)?`<span class="th">${media(firstPhoto(i))}</span>`:""}<span class="tx"><div class="t">${esc(title("inspo",i))}</div><div class="s">${esc(r.note||"")}</div></span></button>`:""}).join("");
+  if(ins||x.concept)h+=`<div class="stack" style="gap:8px"><h3>Research & concept</h3>${x.concept?`<p style="margin:0;white-space:pre-wrap">${esc(x.concept)}</p>`:""}${ins?`<div class="list">${ins}</div>`:""}</div>`;
+  if((x.versions||[]).length)h+=`<div class="stack" style="gap:8px"><h3>Pattern versions</h3>${x.versions.map(v=>`<div class="vcard"><div class="row between"><b style="font-family:var(--mono)">${esc(v.v||"—")}</b><span class="muted">${esc(v.date?fmtD(v.date):"")}</span></div>${v.changed?`<div style="white-space:pre-wrap">${esc(v.changed)}</div>`:""}${v.file?`<div class="muted" style="font-size:13px">${esc(v.file)}</div>`:""}</div>`).join("")}</div>`;
+  if((x.cutlist||[]).length)h+=`<div class="stack" style="gap:6px"><h3>Cutting list</h3><table class="cuttab"><thead><tr><th>Piece</th><th>Cut</th><th>How</th><th>Fabric</th><th>Interface</th></tr></thead><tbody>${x.cutlist.map(c=>`<tr><td>${esc(c.piece||"")}</td><td>${esc(c.qty||"")}</td><td>${esc(c.how||"")}</td><td>${esc(c.fabric||"")}</td><td>${esc(c.fuse||"")}</td></tr>`).join("")}</tbody></table></div>`;
+  if((x.fittings||[]).length)h+=`<div class="stack" style="gap:8px"><h3>Fitting log</h3>${x.fittings.map(f=>`<div class="vcard"><div class="row between"><b>${esc(f.name||"Fitting")}</b><span class="muted">${esc([f.version,f.date&&fmtD(f.date)].filter(Boolean).join(" · "))}</span></div>${ph(f.photo)}${f.obs?`<div><span class="eyebrow">Saw</span><div style="white-space:pre-wrap">${esc(f.obs)}</div></div>`:""}${f.try?`<div><span class="eyebrow">Try</span><div style="white-space:pre-wrap">${esc(f.try)}</div></div>`:""}${f.result?`<div><span class="eyebrow">Result</span> ${esc(f.result)}</div>`:""}</div>`).join("")}</div>`;
+  return h}
+function fmtD(d){const t=new Date(d+"T00:00");return isNaN(t)?d:t.toLocaleDateString("en-AU",{day:"numeric",month:"short",year:"numeric"})}
 const SET_FIELDS=[["usedFor","Used for","e.g. Side seams, hems"],["needle","Needle","e.g. Jersey 80/12"],["thread","Thread",""],["stitch","Stitch",""],["length","Length",""],["width","Width",""],["tension","Tension",""],["diff","Diff. feed",""],["foot","Foot",""],["notes","Notes",""]];
 
 const S={todos:[],alterations:[],tips:[],fitting:[],makes:[],inspo:[],patterns:[],fabrics:[],machines:[],notions:[],tl:[],tlMeta:null,show:{},settings:{},ready:false,db:undefined,assets:null,downloads:null,filters:{}};
@@ -668,7 +707,7 @@ function inspoPats(x){const picks=[...new Set([...(x.pats||[]),...(x.patternId?[
 async function ipSave(id,ch){const x=byId("inspo",id);if(!x||!S.db)return;await S.db.collection("inspo").doc(id).update(ch);Object.assign(x,ch);detail("inspo",id)}
 function detail(col,id){const x=byId(col,id);if(!x)return;const sch=SCHEMA[col];
   const stepKeys=["steps","fix","garmentFix"];
-  const rows=sch.filter(f=>f.k&&!["photos","settings","_lookup","_auto","notions","costs","title","name","tags",...stepKeys].includes(f.k)&&x[f.k]).map(f=>{let v=x[f.k];
+  const rows=sch.filter(f=>f.k&&f.t!=="rows"&&!["photos","settings","_lookup","_auto","notions","costs","title","name","tags","concept",...stepKeys].includes(f.k)&&x[f.k]).map(f=>{let v=x[f.k];
     if(f.t==="ref"||f.t==="patpick"){const rc=f.ref||"patterns";const r=byId(rc,v);if(!r)return"";v=`<a href="#" data-act="open" data-col="${rc}" data-id="${r.id}">${esc(title(rc,r))}</a>`}
     else if(f.t==="url")v=`<a href="${esc(v)}" target="_blank" rel="noopener">${esc(v.replace(/^https?:\/\/(www\.)?/,"").slice(0,48))}</a>`;
     else if(f.t==="rating")v=`<span style="font-family:var(--mono)">${"●".repeat(v)}${"○".repeat(5-v)}</span>`;
@@ -681,6 +720,7 @@ function detail(col,id){const x=byId(col,id);if(!x)return;const sch=SCHEMA[col];
   let stepsHTML="";stepKeys.forEach(k=>{if(!x[k])return;const f=sch.find(z=>z.k===k);if(!f)return;const lines=String(x[k]).split(/\n+/).map(t=>t.replace(/^\s*(\d+[.)]|[-•*])\s*/,"").trim()).filter(Boolean);
     stepsHTML+=`<div class="stack" style="gap:8px"><h3>${esc(f.l)}</h3>${lines.length>1?`<ol class="steps">${lines.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>`:`<p style="margin:0;white-space:pre-wrap">${esc(x[k])}</p>`}</div>`});
   if((col==="tips")&&(x.settings||[]).length)extra+=`<div class="stack"><h3>Machine settings</h3>${x.settings.map(dial).join("")}</div>`;
+  if(col==="makes")extra+=rowsDetail(x);
   if(col==="makes"||col==="alterations"){extra+=`<div class="stack"><h3>Machine settings</h3>${(x.settings||[]).map(dial).join("")||`<div class="muted">None recorded.</div>`}</div>`;
     const nl=(x.notions||[]).map(r=>{const n=byId("notions",r.notionId);return n?`<button class="li" data-act="open" data-col="notions" data-id="${n.id}"><span class="tx"><div class="t">${esc(n.name)}</div><div class="s">${esc([n.category,r.qty&&("used "+r.qty)].filter(Boolean).join(" · "))}</div></span></button>`:""}).join("");
     if(nl)extra+=`<div class="stack"><h3>Notions used</h3><div class="list">${nl}</div></div>`;
@@ -773,6 +813,7 @@ function fieldHTML(f,v){const id="f-"+f.k;
    case"photos":return wrap(`<div class="thumbs" id="thumbs"></div><div class="row"><label class="btn small" style="color:var(--ink)">Add ${f.video?"photos or video":"photos"}<input type="file" accept="${f.video?"image/*,video/mp4,video/webm,video/quicktime":"image/*"}" multiple hidden data-upload></label><span class="muted" id="upmsg" style="font-size:13px"></span></div>`);
    case"settings":return `<div style="grid-column:1/-1" class="stack" id="setrows"></div><div style="grid-column:1/-1"><button type="button" class="btn small" data-act="addset">+ Add machine setting</button></div>`;
    case"lookup":return `<div style="grid-column:1/-1" id="lookup"></div>`;
+   case"rows":return rowsBlock(f.k,v,f.k==="inspoLinks"&&S.form&&S.form.data.concept);
    case"notions":return `<div style="grid-column:1/-1" class="stack" id="notrows"></div><div style="grid-column:1/-1" class="row"><button type="button" class="btn small" data-act="addnot">+ Add notion</button>${S.notions.length?"":`<span class="muted" style="font-size:13px">Add notions on the Stash tab first, then link them here.</span>`}</div>`;
    case"costs":return `<div style="grid-column:1/-1" class="stack" id="costrows"></div><div style="grid-column:1/-1" class="row between"><div class="row"><button type="button" class="btn small" data-act="addcost">+ Add cost</button><button type="button" class="btn small" data-act="pullcost">Pull in fabric, pattern & notion costs</button></div><b id="costtot" style="font-family:var(--mono)"></b></div>`;
    case"autofill":if(!S.sample)return"";return `<div style="grid-column:1/-1" class="lookup"><div class="eyebrow">Fill from a shop page</div>
@@ -788,13 +829,13 @@ function setRowHTML(st,i){const ms=S.machines;
 
 function editForm(col,id,preset){const x=id?byId(col,id):null;const base=x?JSON.parse(JSON.stringify(x)):Object.assign({},preset||{});
   if(SCHEMA[col].some(f=>f.t==="settings")&&!base.settings)base.settings=[];
-  S.form={col,id:x?x.id:null,data:base,photos:[...(base.photos||[])],removed:[],settings:base.settings||[],notions:base.notions||[],costs:base.costs||(base.cost?[{item:"Total",amount:base.cost}]:[]),autoImgs:[],rating:base.rating||0,uploading:0,confirmDel:false};
+  S.form={col,id:x?x.id:null,data:base,photos:[...(base.photos||[])],removed:[],settings:base.settings||[],notions:base.notions||[],costs:base.costs||(base.cost?[{item:"Total",amount:base.cost}]:[]),autoImgs:[],rating:base.rating||0,uploading:0,confirmDel:false,rows:Object.fromEntries(ROWKEYS.map(k=>[k,JSON.parse(JSON.stringify(base[k]||[]))]))};
   openSheet(`<div class="bar"><h2>${x?"Edit "+esc(title(col,x)):"New "+SINGULAR[col]}</h2><div class="row"><button class="btn small" data-act="close">Cancel</button><button class="btn primary small" data-act="save">Save</button></div></div>
   <form id="ef" class="fgrid" onsubmit="return false">${SCHEMA[col].map(f=>fieldHTML(f,base[f.k])).join("")}</form>
   <div class="row" style="margin-top:18px;justify-content:space-between"><button class="btn primary" data-act="save">Save</button>${x?`<button class="btn danger" data-act="del">Delete</button>`:""}</div>`);
-  drawThumbs();drawSet();drawLookup();drawNot();drawCost();
+  drawThumbs();drawSet();drawLookup();drawNot();drawCost();drawAllRows();
 }
-function drawThumbs(){const t=$("#thumbs");if(!t)return;t.innerHTML=S.form.photos.map((p,i)=>`<div class="tb">${media(p)}<button type="button" data-act="rmphoto" data-i="${i}" aria-label="Remove">×</button></div>`).join("")}
+function drawThumbs(){const t=$("#thumbs");if(!t)return;if(S.form&&S.form._rd){readAllRows();drawRows("fittings")}t.innerHTML=S.form.photos.map((p,i)=>`<div class="tb">${media(p)}<button type="button" data-act="rmphoto" data-i="${i}" aria-label="Remove">×</button></div>`).join("")}
 function drawSet(){const w=$("#setrows");if(!w)return;w.innerHTML=S.form.settings.map(setRowHTML).join("")||`<div class="muted" style="font-size:13px">Add one row per machine or per job (e.g. overlocker for seams, coverstitch for hems).</div>`}
 function readSet(){const w=$("#setrows");if(!w)return;S.form.settings=[...w.querySelectorAll(".setrow")].map(r=>{const o={};r.querySelectorAll("[data-s]").forEach(i=>{if(i.value.trim())o[i.dataset.s]=i.value.trim()});return o})}
 function notRowHTML(r,i){return `<div class="minirow" data-i="${i}"><div class="f"><label>Notion</label><select data-n="notionId"><option value="">Choose…</option>${[...S.notions].sort((a,b)=>a.name.localeCompare(b.name)).map(n=>`<option value="${n.id}" ${n.id===r.notionId?"selected":""}>${esc(n.name)}</option>`).join("")}</select></div><div class="f"><label>Qty used</label><input data-n="qty" value="${esc(r.qty||"")}"></div><button type="button" class="btn small danger" data-act="delnot" data-i="${i}">×</button></div>`}
@@ -823,11 +864,12 @@ function drawLookup(){const w=$("#lookup");if(!w)return;const ft=$("#f-fabricTyp
   w.innerHTML=`<div class="lookup"><div class="eyebrow">Last time with ${esc(ft)}</div>${pastBlock(res,{copy:1,max:3,emptyMsg:`First time logging ${esc(ft)}. Whatever you record here will show up next time.`})}</div>`}
 
 function collect(){const f=$("#ef");const o={...S.form.data};
-  SCHEMA[S.form.col].forEach(s=>{if(!s.k||["photos","settings","_lookup","_auto","notions","costs","rating"].includes(s.k))return;const el=f.elements[s.k];if(el)o[s.k]=el.value.trim()});
+  SCHEMA[S.form.col].forEach(s=>{if(!s.k||s.t==="rows"||["photos","settings","_lookup","_auto","notions","costs","rating"].includes(s.k))return;const el=f.elements[s.k];if(el)o[s.k]=el.value.trim()});
   const sch=SCHEMA[S.form.col];
   if(sch.some(f=>f.t==="settings")){readSet();o.settings=S.form.settings.filter(s=>Object.keys(s).length)}
   if(sch.some(f=>f.t==="notions"))o.notions=(readRows("#notrows","data-n")||[]).filter(r=>r.notionId);
   if(sch.some(f=>f.t==="costs")){o.costs=(readRows("#costrows","data-c")||[]).filter(r=>r.item||r.amount);delete o.cost}
+  if(sch.some(f=>f.t==="rows")){readAllRows();sch.filter(f=>f.t==="rows").forEach(f=>{o[f.k]=(S.form.rows[f.k]||[]).filter(r=>Object.keys(r).length);const d=ROWDEFS[f.k];if(d.note){const el=$("#f-"+d.note[0]);if(el)o[d.note[0]]=el.value.trim()}})}
   if(SCHEMA[S.form.col].some(s=>s.t==="rating"))o.rating=S.form.rating||0;
   o.photos=S.form.photos;for(const k in o)if(o[k]===""||o[k]===undefined)delete o[k];return o}
 
@@ -1014,6 +1056,8 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-act]
   if(a==="tladopt"||a==="tlmake"){if(!S.db)return toast("Can't save: not signed in");try{const id=await adoptTL(b.dataset.id);if(a==="tladopt")return editForm("patterns",id);const p=byId("patterns",id);return editForm("makes",null,{title:p.name,status:"Planned",garment:p.garment,patternId:id})}catch(e){return toast("Couldn't add it. Try again.")}}
   if(a==="seg"){S.filters.seg=b.dataset.v;return render()}
   if(a==="autofill")return autofill();
+  if(a==="rowadd"){const k=b.dataset.k;readAllRows();S.form.rows[k].push(k==="versions"?{v:"v"+String(S.form.rows[k].length+1).padStart(2,"0")}:{});drawAllRows();return}
+  if(a==="rowdel"){const k=b.dataset.k;readAllRows();S.form.rows[k].splice(+b.dataset.i,1);drawAllRows();return}
   if(a==="addnot"){S.form.notions=readRows("#notrows","data-n");S.form.notions.push({});drawNot();return}
   if(a==="delnot"){S.form.notions=readRows("#notrows","data-n");S.form.notions.splice(+b.dataset.i,1);drawNot();return}
   if(a==="addcost"){S.form.costs=readRows("#costrows","data-c");S.form.costs.push({});drawCost();return}
@@ -1057,6 +1101,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-act]
 });
 document.addEventListener("change",e=>{const t=e.target;
   if(t.matches("[data-upload]")){upload([...t.files]);t.value="";return}
+  if(t.closest&&t.closest("#rows-versions")&&t.dataset.r==="v"){readAllRows();drawRows("fittings");return}
   if(t.matches("[data-tryfile]")){const f=t.files[0];t.value="";if(f){S.tryS.src=URL.createObjectURL(f);S.tryS.name="Fabric";S.tryS.fab="";drawTry()}return}
   if(t.id==="tyFab"){const f=byId("fabrics",t.value);if(f){S.tryS.src=blob(firstPhoto(f).id);S.tryS.name=f.name||"Fabric";S.tryS.fab=f.id;$("#tyPick").style.display="none"}else{S.tryS.fab="";$("#tyPick").style.display=""}drawTry();return}
   if(t.id==="tyG"||t.id==="tyRot"){S.tryS.g=$("#tyG").value;S.tryS.rot=+$("#tyRot").value;drawTry();return}
