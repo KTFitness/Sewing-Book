@@ -14360,6 +14360,1216 @@
    ],
    "createdAt": 1797599999972,
    "updatedAt": 1797599999972
+  },
+  {
+   "id": "pat-pc-atacac-ac-27-painter-s-coat",
+   "name": "AC 27 Painter's Coat",
+   "designer": "Atacac",
+   "garment": "Jacket / coat",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Atacac",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-atacac-ac-37-1-trailblazer-jacket",
+   "name": "AC 37.1 Trailblazer (jacket)",
+   "designer": "Atacac",
+   "garment": "Jacket / coat",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Atacac",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-atacac-ac-39-1-trailblazing-trousers",
+   "name": "AC 39.1 Trailblazing Trousers",
+   "designer": "Atacac",
+   "garment": "Pants / trousers",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Atacac",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-atacac-as030-squirrel-coat",
+   "name": "AS030 Squirrel Coat",
+   "designer": "Atacac",
+   "garment": "Jacket / coat",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Atacac",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-atacac-as-31",
+   "name": "AS 31",
+   "designer": "Atacac",
+   "garment": "Other",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Atacac",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-atacac-as-36-nikka-bokka-knickerbockers",
+   "name": "AS 36 Nikka Bokka (knickerbockers)",
+   "designer": "Atacac",
+   "garment": "Pants / trousers",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Atacac",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-atacac-as-37-subversion-shorts",
+   "name": "AS 37 Subversion Shorts",
+   "designer": "Atacac",
+   "garment": "Shorts",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Atacac",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-atacac-as-39-subversion-jacket",
+   "name": "AS 39 Subversion Jacket",
+   "designer": "Atacac",
+   "garment": "Jacket / coat",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Atacac",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-atacac-as005-tailoring-matrix-bodystocking",
+   "name": "AS005 Tailoring Matrix Bodystocking",
+   "designer": "Atacac",
+   "garment": "Other",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Atacac",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-atacac-as008-rectangle-shoulder-tunic",
+   "name": "AS008 Rectangle Shoulder Tunic",
+   "designer": "Atacac",
+   "garment": "Top / tee",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Atacac",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-atacac-as011-rectangular-cut-trousers",
+   "name": "AS011 Rectangular-cut Trousers",
+   "designer": "Atacac",
+   "garment": "Pants / trousers",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Atacac",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-atacac-as019-hammershark-shirt",
+   "name": "AS019 Hammershark Shirt",
+   "designer": "Atacac",
+   "garment": "Shirt / blouse",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Atacac",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-atacac-as024-pod-driver-jacket",
+   "name": "AS024 Pod Driver Jacket",
+   "designer": "Atacac",
+   "garment": "Jacket / coat",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Atacac",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-atacac-1920-023-kaftan",
+   "name": "1920 023 Kaftan",
+   "designer": "Atacac",
+   "garment": "Dress",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Atacac",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-atacac-as028-3d-pocket-jeans",
+   "name": "AS028 3D Pocket Jeans",
+   "designer": "Atacac",
+   "garment": "Jeans",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Atacac",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-atacac-as-13-cat-coat",
+   "name": "AS 13 Cat Coat",
+   "designer": "Atacac",
+   "garment": "Jacket / coat",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Atacac",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-atacac-as-21-studio-jacket",
+   "name": "AS 21 Studio Jacket",
+   "designer": "Atacac",
+   "garment": "Jacket / coat",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Atacac",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-atacac-as002-long-sleeve-t-shirt",
+   "name": "AS002 Long Sleeve T-shirt",
+   "designer": "Atacac",
+   "garment": "Top / tee",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Atacac",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-atacac-as007-flat-rectangle-tunic",
+   "name": "AS007 Flat Rectangle Tunic",
+   "designer": "Atacac",
+   "garment": "Top / tee",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Atacac",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-atacac-as009-shaped-shoulders-poncho",
+   "name": "AS009 Shaped Shoulders Poncho",
+   "designer": "Atacac",
+   "garment": "Jacket / coat",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Atacac",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-atacac-as010-shaped-shoulders-and-arms-tunic",
+   "name": "AS010 Shaped Shoulders and Arms Tunic",
+   "designer": "Atacac",
+   "garment": "Top / tee",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Atacac",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-atacac-as018-slash-sweater",
+   "name": "AS018 Slash Sweater",
+   "designer": "Atacac",
+   "garment": "Sweatshirt / hoodie",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Atacac",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-atacac-as1-tailored-jacket",
+   "name": "AS1 Tailored Jacket",
+   "designer": "Atacac",
+   "garment": "Jacket / coat",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Atacac",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-atacac-as003-female-dress-stand-arms",
+   "name": "AS003 Female Dress Stand Arms",
+   "designer": "Atacac",
+   "garment": "Other",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Other (zip)",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-atacac-as006-bodystocking",
+   "name": "AS006 Bodystocking",
+   "designer": "Atacac",
+   "garment": "Other",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Other (zip)",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-atacac-as-40-face-mask",
+   "name": "AS 40 Face Mask",
+   "designer": "Atacac",
+   "garment": "Other",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Other (zip)",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-fashion-with-fabric-bustier-denim-bustier-top",
+   "name": "Bustier / Denim Bustier Top",
+   "designer": "GBSB: Fashion with Fabric",
+   "garment": "Top / tee",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB - Fashion with Fabric",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-fashion-with-fabric-button-back-blouse",
+   "name": "Button-Back Blouse",
+   "designer": "GBSB: Fashion with Fabric",
+   "garment": "Shirt / blouse",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB - Fashion with Fabric",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-fashion-with-fabric-camisole-top",
+   "name": "Camisole Top",
+   "designer": "GBSB: Fashion with Fabric",
+   "garment": "Top / tee",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB - Fashion with Fabric",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-fashion-with-fabric-capri-trousers",
+   "name": "Capri Trousers",
+   "designer": "GBSB: Fashion with Fabric",
+   "garment": "Pants / trousers",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB - Fashion with Fabric",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-fashion-with-fabric-three-hour-slouchy-cardigan",
+   "name": "Three-Hour Slouchy Cardigan",
+   "designer": "GBSB: Fashion with Fabric",
+   "garment": "Cardigan / knitwear",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB - Fashion with Fabric",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-fashion-with-fabric-casual-trousers",
+   "name": "Casual Trousers",
+   "designer": "GBSB: Fashion with Fabric",
+   "garment": "Pants / trousers",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB - Fashion with Fabric",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-fashion-with-fabric-classic-man-s-t-shirt",
+   "name": "Classic Man's T-shirt",
+   "designer": "GBSB: Fashion with Fabric",
+   "garment": "Top / tee",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB - Fashion with Fabric",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-fashion-with-fabric-corset-gown",
+   "name": "Corset Gown",
+   "designer": "GBSB: Fashion with Fabric",
+   "garment": "Dress",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB - Fashion with Fabric",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-fashion-with-fabric-double-layered-skirt",
+   "name": "Double-Layered Skirt",
+   "designer": "GBSB: Fashion with Fabric",
+   "garment": "Skirt",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB - Fashion with Fabric",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-fashion-with-fabric-drapey-knit-dress",
+   "name": "Drapey Knit Dress",
+   "designer": "GBSB: Fashion with Fabric",
+   "garment": "Dress",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB - Fashion with Fabric",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-fashion-with-fabric-elephant-ballerina-toy",
+   "name": "Elephant Ballerina (toy)",
+   "designer": "GBSB: Fashion with Fabric",
+   "garment": "Other",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB - Fashion with Fabric",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-fashion-with-fabric-jumpsuit",
+   "name": "Jumpsuit",
+   "designer": "GBSB: Fashion with Fabric",
+   "garment": "Jumpsuit",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB - Fashion with Fabric",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-fashion-with-fabric-kids-board-shorts",
+   "name": "Kids' Board Shorts",
+   "designer": "GBSB: Fashion with Fabric",
+   "garment": "Shorts",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB - Fashion with Fabric",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-fashion-with-fabric-woven-kimono-cardigan-jacket",
+   "name": "Woven Kimono Cardigan Jacket",
+   "designer": "GBSB: Fashion with Fabric",
+   "garment": "Jacket / coat",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB - Fashion with Fabric",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-fashion-with-fabric-lace-pencil-skirt",
+   "name": "Lace Pencil Skirt",
+   "designer": "GBSB: Fashion with Fabric",
+   "garment": "Skirt",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB - Fashion with Fabric",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-fashion-with-fabric-tweed-and-faux-leather-jacket",
+   "name": "Tweed and Faux Leather Jacket",
+   "designer": "GBSB: Fashion with Fabric",
+   "garment": "Jacket / coat",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB - Fashion with Fabric",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-fashion-with-fabric-leather-jacket",
+   "name": "Leather Jacket",
+   "designer": "GBSB: Fashion with Fabric",
+   "garment": "Jacket / coat",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB - Fashion with Fabric",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-fashion-with-fabric-men-s-cargo-shorts",
+   "name": "Men's Cargo Shorts",
+   "designer": "GBSB: Fashion with Fabric",
+   "garment": "Shorts",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB - Fashion with Fabric",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-fashion-with-fabric-shift-dress",
+   "name": "Shift Dress",
+   "designer": "GBSB: Fashion with Fabric",
+   "garment": "Dress",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB - Fashion with Fabric",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-fashion-with-fabric-silk-woven-tee",
+   "name": "Silk Woven Tee",
+   "designer": "GBSB: Fashion with Fabric",
+   "garment": "Top / tee",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB - Fashion with Fabric",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-fashion-with-fabric-sleeved-stripey-knit-dress",
+   "name": "Sleeved Stripey Knit Dress",
+   "designer": "GBSB: Fashion with Fabric",
+   "garment": "Dress",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB - Fashion with Fabric",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-fashion-with-fabric-sleeveless-collared-blouse",
+   "name": "Sleeveless Collared Blouse",
+   "designer": "GBSB: Fashion with Fabric",
+   "garment": "Shirt / blouse",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB - Fashion with Fabric",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-fashion-with-fabric-sleeveless-shell-top",
+   "name": "Sleeveless Shell Top",
+   "designer": "GBSB: Fashion with Fabric",
+   "garment": "Top / tee",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB - Fashion with Fabric",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-fashion-with-fabric-tweed-mini-skirt",
+   "name": "Tweed Mini Skirt",
+   "designer": "GBSB: Fashion with Fabric",
+   "garment": "Skirt",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB - Fashion with Fabric",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-fashion-with-fabric-vintage-inspired-blouse",
+   "name": "Vintage-Inspired Blouse",
+   "designer": "GBSB: Fashion with Fabric",
+   "garment": "Shirt / blouse",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB - Fashion with Fabric",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-fashion-with-fabric-walkaway-dress",
+   "name": "Walkaway Dress",
+   "designer": "GBSB: Fashion with Fabric",
+   "garment": "Dress",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB - Fashion with Fabric",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-sew-your-own-wardrobe-1930s-blouse",
+   "name": "1930s Blouse",
+   "designer": "GBSB: Sew Your Own Wardrobe",
+   "garment": "Shirt / blouse",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB Sew Your Own Wardrobe",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-sew-your-own-wardrobe-anorak",
+   "name": "Anorak",
+   "designer": "GBSB: Sew Your Own Wardrobe",
+   "garment": "Jacket / coat",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB Sew Your Own Wardrobe",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-sew-your-own-wardrobe-aztec-leggings",
+   "name": "Aztec Leggings",
+   "designer": "GBSB: Sew Your Own Wardrobe",
+   "garment": "Pants / trousers",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB Sew Your Own Wardrobe",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-sew-your-own-wardrobe-baby-s-dress",
+   "name": "Baby's Dress",
+   "designer": "GBSB: Sew Your Own Wardrobe",
+   "garment": "Dress",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB Sew Your Own Wardrobe",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-sew-your-own-wardrobe-baby-s-dungarees",
+   "name": "Baby's Dungarees",
+   "designer": "GBSB: Sew Your Own Wardrobe",
+   "garment": "Other",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB Sew Your Own Wardrobe",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-sew-your-own-wardrobe-box-pleat-skirt",
+   "name": "Box Pleat Skirt",
+   "designer": "GBSB: Sew Your Own Wardrobe",
+   "garment": "Skirt",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB Sew Your Own Wardrobe",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-sew-your-own-wardrobe-draped-top",
+   "name": "Draped Top",
+   "designer": "GBSB: Sew Your Own Wardrobe",
+   "garment": "Top / tee",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB Sew Your Own Wardrobe",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-sew-your-own-wardrobe-easy-sew-short-skirt",
+   "name": "Easy-Sew Short Skirt",
+   "designer": "GBSB: Sew Your Own Wardrobe",
+   "garment": "Skirt",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB Sew Your Own Wardrobe",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-sew-your-own-wardrobe-full-skirt-shift-dress",
+   "name": "Full Skirt Shift Dress",
+   "designer": "GBSB: Sew Your Own Wardrobe",
+   "garment": "Dress",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB Sew Your Own Wardrobe",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-sew-your-own-wardrobe-camisole",
+   "name": "Camisole",
+   "designer": "GBSB: Sew Your Own Wardrobe",
+   "garment": "Top / tee",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB Sew Your Own Wardrobe",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-sew-your-own-wardrobe-child-s-dress",
+   "name": "Child's Dress",
+   "designer": "GBSB: Sew Your Own Wardrobe",
+   "garment": "Dress",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB Sew Your Own Wardrobe",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-sew-your-own-wardrobe-cook-s-apron",
+   "name": "Cook's Apron",
+   "designer": "GBSB: Sew Your Own Wardrobe",
+   "garment": "Bag / accessory",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB Sew Your Own Wardrobe",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-sew-your-own-wardrobe-pyjama-trousers",
+   "name": "Pyjama Trousers",
+   "designer": "GBSB: Sew Your Own Wardrobe",
+   "garment": "Sleepwear",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB Sew Your Own Wardrobe",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-sew-your-own-wardrobe-girl-s-dress",
+   "name": "Girl's Dress",
+   "designer": "GBSB: Sew Your Own Wardrobe",
+   "garment": "Dress",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB Sew Your Own Wardrobe",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-sew-your-own-wardrobe-men-s-shirt",
+   "name": "Men's Shirt",
+   "designer": "GBSB: Sew Your Own Wardrobe",
+   "garment": "Shirt / blouse",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB Sew Your Own Wardrobe",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-sew-your-own-wardrobe-men-s-trousers",
+   "name": "Men's Trousers",
+   "designer": "GBSB: Sew Your Own Wardrobe",
+   "garment": "Pants / trousers",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB Sew Your Own Wardrobe",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-sew-your-own-wardrobe-silk-tunic",
+   "name": "Silk Tunic",
+   "designer": "GBSB: Sew Your Own Wardrobe",
+   "garment": "Top / tee",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB Sew Your Own Wardrobe",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-sew-your-own-wardrobe-slip-dress",
+   "name": "Slip Dress",
+   "designer": "GBSB: Sew Your Own Wardrobe",
+   "garment": "Dress",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB Sew Your Own Wardrobe",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-sew-your-own-wardrobe-sweetest-t-shirt",
+   "name": "Sweetest T-shirt",
+   "designer": "GBSB: Sew Your Own Wardrobe",
+   "garment": "Top / tee",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB Sew Your Own Wardrobe",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-sew-your-own-wardrobe-teddy-pramsuit",
+   "name": "Teddy Pramsuit",
+   "designer": "GBSB: Sew Your Own Wardrobe",
+   "garment": "Other",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB Sew Your Own Wardrobe",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-sew-your-own-wardrobe-wrap-dress",
+   "name": "Wrap Dress",
+   "designer": "GBSB: Sew Your Own Wardrobe",
+   "garment": "Dress",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB Sew Your Own Wardrobe",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-sew-your-own-wardrobe-yoke-skirt",
+   "name": "Yoke Skirt",
+   "designer": "GBSB: Sew Your Own Wardrobe",
+   "garment": "Skirt",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB Sew Your Own Wardrobe",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gbsb-from-stitch-to-style-breton-tee",
+   "name": "Breton Tee",
+   "designer": "GBSB: From Stitch to Style",
+   "garment": "Top / tee",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > GBSB From Stitch to Style",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-rosys-patterns-bella-dress",
+   "name": "Bella Dress",
+   "designer": "Rosys Patterns",
+   "garment": "Dress",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Rosys Patterns",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-rosys-patterns-camille-dress-bow-pink-cocktail-dress",
+   "name": "Camille Dress — Bow Pink Cocktail Dress",
+   "designer": "Rosys Patterns",
+   "garment": "Dress",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Rosys Patterns",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-rosys-patterns-daria-dress-midi-corset-slit-dress",
+   "name": "Daria Dress — Midi Corset Slit Dress",
+   "designer": "Rosys Patterns",
+   "garment": "Dress",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Rosys Patterns",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-rosys-patterns-grey-mini-dress-carrie-bradshaw",
+   "name": "Grey Mini Dress — Carrie Bradshaw",
+   "designer": "Rosys Patterns",
+   "garment": "Dress",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Rosys Patterns",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-rosys-patterns-katlyn-dress-tie-strap-red-dress",
+   "name": "Katlyn Dress — Tie Strap Red Dress",
+   "designer": "Rosys Patterns",
+   "garment": "Dress",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Rosys Patterns",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-rosys-patterns-marie-coat-bell-sleeve-quilted-jacket",
+   "name": "Marie Coat — Bell Sleeve Quilted Jacket",
+   "designer": "Rosys Patterns",
+   "garment": "Jacket / coat",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Rosys Patterns",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-rosys-patterns-newspaper-dress-carrie-bradshaw",
+   "name": "Newspaper Dress — Carrie Bradshaw",
+   "designer": "Rosys Patterns",
+   "garment": "Dress",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Rosys Patterns",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-rosys-patterns-nora-top-knot-top",
+   "name": "Nora Top — Knot Top",
+   "designer": "Rosys Patterns",
+   "garment": "Top / tee",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Rosys Patterns",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-rosys-patterns-rg-green-dress-rachel-green",
+   "name": "RG Green Dress — Rachel Green",
+   "designer": "Rosys Patterns",
+   "garment": "Dress",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Rosys Patterns",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-rosys-patterns-rg-yellow-dress-rachel-green",
+   "name": "RG Yellow Dress — Rachel Green",
+   "designer": "Rosys Patterns",
+   "garment": "Dress",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Rosys Patterns",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-unknown-designer-harlequin-pouch",
+   "name": "Harlequin Pouch",
+   "designer": "Unknown designer",
+   "garment": "Bag / accessory",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Bags",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gracie-steel-patterns-breastfriend-bralette",
+   "name": "Breastfriend Bralette",
+   "designer": "Gracie Steel Patterns",
+   "garment": "Lingerie",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Breastfriend Bralette Gracie Steel PDF Sewing Pattern",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gracie-steel-patterns-foxie-long-boxies",
+   "name": "Foxie Long Boxies",
+   "designer": "Gracie Steel Patterns",
+   "garment": "Sleepwear",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Pants",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gracie-steel-patterns-locker-loop",
+   "name": "Locker Loop",
+   "designer": "Gracie Steel Patterns",
+   "garment": "Top / tee",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Tops",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gracie-steel-patterns-darling-dress",
+   "name": "Darling Dress",
+   "designer": "Gracie Steel Patterns",
+   "garment": "Dress",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Dresses",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-unknown-designer-awhi-coat-child-s",
+   "name": "Awhi Coat (child's)",
+   "designer": "Unknown designer",
+   "garment": "Jacket / coat",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Children",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-unknown-designer-princeton-bundle-child-s",
+   "name": "Princeton Bundle (child's)",
+   "designer": "Unknown designer",
+   "garment": "Other",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Children",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-waves-and-wild-woodland-wanderer-jacket-child-s",
+   "name": "Woodland Wanderer Jacket (child's)",
+   "designer": "Waves and Wild",
+   "garment": "Jacket / coat",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Children",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-lkc-woollen-vest-child-s-1-6y",
+   "name": "Woollen Vest (child's 1–6y)",
+   "designer": "LKC",
+   "garment": "Jacket / coat",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Children",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-unknown-designer-adele-dress",
+   "name": "Adele Dress",
+   "designer": "Unknown designer",
+   "garment": "Dress",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Dresses",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-unknown-designer-fifties-vintage-style-dress",
+   "name": "Fifties Vintage Style Dress",
+   "designer": "Unknown designer",
+   "garment": "Dress",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Dresses",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-unknown-designer-solana-dress",
+   "name": "Solana Dress",
+   "designer": "Unknown designer",
+   "garment": "Dress",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Dresses",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-in-the-folds-button-up-dress",
+   "name": "Button Up Dress",
+   "designer": "In the Folds",
+   "garment": "Dress",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Dresses",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-in-the-folds-playsuit",
+   "name": "Playsuit",
+   "designer": "In the Folds",
+   "garment": "Jumpsuit",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Jumpsuit",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gina-renee-designs-t-shirt-dress",
+   "name": "T-shirt Dress",
+   "designer": "Gina Renee Designs",
+   "garment": "Dress",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Dresses",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gina-renee-designs-full-brim-hat",
+   "name": "Full Brim Hat",
+   "designer": "Gina Renee Designs",
+   "garment": "Bag / accessory",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Hats",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-gina-renee-designs-flat-cap-sun-hat",
+   "name": "Flat Cap Sun Hat",
+   "designer": "Gina Renee Designs",
+   "garment": "Bag / accessory",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Hats",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-atacac-one-bucket-hat-to-rule-them-all",
+   "name": "One Bucket Hat to Rule Them All",
+   "designer": "Atacac",
+   "garment": "Bag / accessory",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Hats",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-unknown-designer-bruno-bucket-hat",
+   "name": "Bruno Bucket Hat",
+   "designer": "Unknown designer",
+   "garment": "Bag / accessory",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Hats",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-viktoria-rakusa-mantel-mary-coat",
+   "name": "Mantel Mary (coat)",
+   "designer": "Viktoria Rakusa",
+   "garment": "Jacket / coat",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Jackets",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-rebecca-page-puffer-jacket",
+   "name": "Puffer Jacket",
+   "designer": "Rebecca Page",
+   "garment": "Jacket / coat",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Jackets",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-unknown-designer-sass-suit",
+   "name": "Sass Suit",
+   "designer": "Unknown designer",
+   "garment": "Jumpsuit",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Jumpsuit",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-closet-core-patterns-petra-pants",
+   "name": "Petra Pants",
+   "designer": "Closet Core Patterns",
+   "garment": "Pants / trousers",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Pants",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-vikisews-malika-skirt",
+   "name": "Malika Skirt",
+   "designer": "Vikisews",
+   "garment": "Skirt",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Skirts",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-unknown-designer-briony-colour-block-top",
+   "name": "Briony Colour Block Top",
+   "designer": "Unknown designer",
+   "garment": "Top / tee",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Tops",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-unknown-designer-christy-colour-block-top",
+   "name": "Christy Colour Block Top",
+   "designer": "Unknown designer",
+   "garment": "Top / tee",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Tops",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-unknown-designer-kora-colour-block-top",
+   "name": "Kora Colour Block Top",
+   "designer": "Unknown designer",
+   "garment": "Top / tee",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Tops",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-unknown-designer-reusable-grocery-bag",
+   "name": "Reusable Grocery Bag",
+   "designer": "Unknown designer",
+   "garment": "Bag / accessory",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Other",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-unknown-designer-packing-cubes",
+   "name": "Packing Cubes",
+   "designer": "Unknown designer",
+   "garment": "Bag / accessory",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Other",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-sew-in-style-thread-catcher",
+   "name": "Thread Catcher",
+   "designer": "Sew In Style",
+   "garment": "Bag / accessory",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Other",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-the-assembly-line-pet-coat-a702",
+   "name": "Pet Coat (A702)",
+   "designer": "The Assembly Line",
+   "garment": "Other",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Other (zip)",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-the-assembly-line-padded-case-a703",
+   "name": "Padded Case (A703)",
+   "designer": "The Assembly Line",
+   "garment": "Bag / accessory",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Other (zip)",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-the-assembly-line-pyjamas",
+   "name": "Pyjamas",
+   "designer": "The Assembly Line",
+   "garment": "Sleepwear",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Other (zip)",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-the-assembly-line-work-vest",
+   "name": "Work Vest",
+   "designer": "The Assembly Line",
+   "garment": "Jacket / coat",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Other (zip)",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-the-assembly-line-bag",
+   "name": "Bag",
+   "designer": "The Assembly Line",
+   "garment": "Bag / accessory",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Bags (zip)",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
+  },
+  {
+   "id": "pat-pc-das-sweetheart-bodice-block",
+   "name": "Sweetheart Bodice Block",
+   "designer": "DAS",
+   "garment": "Other",
+   "status": "Owned",
+   "format": "PDF",
+   "where": "OneDrive > KT Personal > Sewing > Patterns > Blocks (zip)",
+   "notes": "Added from your PC pattern folders, 19 Dec 2026. Details not yet filled in."
   }
  ],
  "todos": [
