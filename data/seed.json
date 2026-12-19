@@ -46,9 +46,80 @@
    "title": "Altering Anthropologie Maeve Halter Scarf Bubble Hem in red stripe",
    "updatedAt": 1793529133307,
    "id": "mvxovqilpsnemr"
+  },
+  {
+   "id": "alt-blue-shorts",
+   "title": "Remodel blue shorts",
+   "garment": "Shorts",
+   "status": "Planned",
+   "photos": [],
+   "costs": [],
+   "notions": [],
+   "settings": [],
+   "rating": 0,
+   "createdAt": 1797723156660,
+   "updatedAt": 1797723156660,
+   "notes": "From the Sewing Plans list in your life tracker."
+  },
+  {
+   "id": "alt-mango-halter",
+   "title": "Remodel striped Mango halter neck top",
+   "garment": "Top / tee",
+   "status": "Planned",
+   "photos": [],
+   "costs": [],
+   "notions": [],
+   "settings": [],
+   "rating": 0,
+   "createdAt": 1797723156660,
+   "updatedAt": 1797723156660,
+   "notes": "From the Sewing Plans list in your life tracker."
+  },
+  {
+   "id": "alt-oroton-dress",
+   "title": "Add straps and shorten Oroton dress",
+   "garment": "Dress",
+   "status": "Planned",
+   "photos": [],
+   "costs": [],
+   "notions": [],
+   "settings": [],
+   "rating": 0,
+   "createdAt": 1797723156660,
+   "updatedAt": 1797723156660,
+   "notes": "From the Sewing Plans list in your life tracker."
   }
  ],
- "makes": [],
+ "makes": [
+  {
+   "id": "mk-pant-block",
+   "title": "Pant block",
+   "garment": "Pants / trousers",
+   "status": "Planned",
+   "photos": [],
+   "costs": [],
+   "notions": [],
+   "settings": [],
+   "rating": 0,
+   "createdAt": 1797723156660,
+   "updatedAt": 1797723156660,
+   "notes": "From the Sewing Plans list in your life tracker."
+  },
+  {
+   "id": "mk-striped-ruffle-shirt",
+   "title": "Striped ruffle shirt",
+   "garment": "Shirt / blouse",
+   "status": "Planned",
+   "photos": [],
+   "costs": [],
+   "notions": [],
+   "settings": [],
+   "rating": 0,
+   "createdAt": 1797723156660,
+   "updatedAt": 1797723156660,
+   "notes": "From the Sewing Plans list in your life tracker."
+  }
+ ],
  "tips": [
   {
    "id": "tip-baby-hem",
