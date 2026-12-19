@@ -1,5 +1,5 @@
 {
-"made": "2026-12-14",
+"made": "2026-12-20",
 "items": {
 "fb-1786833875824714": {
 "s": [
@@ -717,8 +717,8 @@
 "why": "tee, crew neck"
 },
 {
-"id": "tl:blouse-calenzana-by-belene-paris",
-"why": "fitted"
+"id": "pat-pc-atacac-as002-long-sleeve-t-shirt",
+"why": "tee, crew neck"
 }
 ]
 },
@@ -1716,6 +1716,80 @@
 "ig-DNjK-69pGSF": {
 "s": [],
 "note": "The post doesn't say which Fibre Mood dress. You own four Fibre Mood patterns: Maya Dress, Dina Dress and Top, Lia Top and Vivienne Waistcoat."
+},
+"mxdtm8q9112aff": {
+"s": [
+{
+"id": "tl:harvest-boxy-top-by-peppermint-magazine-and-pattern-runway",
+"why": "boxy, drop shoulder sleeve, round neckline"
+},
+{
+"id": "tl:core-t-shirt-by-closet-core-patterns",
+"why": "boxy, short sleeve, round neckline"
+},
+{
+"id": "tl:stevie-tunic-by-tilly-and-the-buttons",
+"why": "boxy, short sleeve, round neckline"
+},
+{
+"id": "tl:3091-bo-top-by-seamwork",
+"why": "boxy, short sleeve, round neckline"
+},
+{
+"id": "tl:anthea-blouse-and-dress-by-anna-allen",
+"why": "boxy, round neckline"
+}
+]
+},
+"mxdtn3gfonsqjb": {
+"s": [
+{
+"id": "tl:emma-blouse-by-dressmaking-amore",
+"why": "grown on sleeve, fitted"
+},
+{
+"id": "tl:3125-jo-dress-by-seamwork",
+"why": "high neckline, grown on sleeve"
+},
+{
+"id": "tl:morning-glory-top-by-sarah-kirsten",
+"why": "grown on sleeve, cap sleeve"
+},
+{
+"id": "tl:lucy-top-by-nh-patterns",
+"why": "high neckline, fitted"
+},
+{
+"id": "pat-lutterloh-005",
+"why": "cap sleeve, ruch"
+}
+],
+"note": "The lace on this one is an appliqué over the shoulder and neck, so pick a mock-neck tee shape below and add lace motifs. The patterns are matched on the shape only."
+},
+"mxdtnquyzuu95y": {
+"s": [
+{
+"id": "tl:midi-wrap-skirt-and-mini-scrap-skirt-by-selkie-patterns-and-the-great-british-sewing-bee",
+"why": "back pleats, calf/midi length"
+},
+{
+"id": "tl:bob-by-andrea-condes",
+"why": "front pleats, back pleats"
+},
+{
+"id": "tl:gabby-front-pleated-midi-skirt-by-tianas-closet",
+"why": "pleat, midi"
+},
+{
+"id": "tl:3260-orla-lined-midi-skirt-bonus-by-seamwork",
+"why": "calf/midi length"
+},
+{
+"id": "tl:pleated-skirt-by-purl-soho",
+"why": "fully pleated waist"
+}
+],
+"note": "The cream and burgundy band at the hem is a border print or a stitched-on band, so any pleated midi below works with a contrast hem band added."
 }
 }
 }
