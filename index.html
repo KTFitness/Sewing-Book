@@ -586,7 +586,7 @@ function home(){
   </div></section></div>`;
 }
 function li(col,x){const p=firstPhoto(x);let sub="";
-  if(col==="makes"){const pt=x.patternId&&byId("patterns",x.patternId);sub=[pt&&pt.name,x.fabricType].filter(Boolean).join(" · ")}
+  if(col==="makes"){const pt=x.patternId&&byId("patterns",x.patternId);sub=[pt?pt.name:x.patternId,x.fabricType].filter(Boolean).join(" · ")}
   if(col==="patterns")sub=[x.designer,x.tl?x.types.replace(/\|/g,", "):x.garment,x.status==="Wishlist"?"Wishlist":"",x.free?"Free":"",x.format].filter(Boolean).join(" · ");
   if(x.tl)return `<button class="li" data-act="opentl" data-id="${esc(x.s)}"><span class="th" style="font-size:11px;font-family:var(--body);font-weight:700;color:var(--mat)">TL</span><span class="tx"><div class="t">${esc(x.name)}</div><div class="s">${esc(sub)}</div></span></button>`;
   if(col==="fabrics")sub=[x.fabricType,x.length,x.colour].filter(Boolean).join(" · ");
@@ -708,7 +708,7 @@ async function ipSave(id,ch){const x=byId("inspo",id);if(!x||!S.db)return;await 
 function detail(col,id){const x=byId(col,id);if(!x)return;const sch=SCHEMA[col];
   const stepKeys=["steps","fix","garmentFix"];
   const rows=sch.filter(f=>f.k&&f.t!=="rows"&&!["photos","settings","_lookup","_auto","notions","costs","title","name","tags","concept",...stepKeys].includes(f.k)&&x[f.k]).map(f=>{let v=x[f.k];
-    if(f.t==="ref"||f.t==="patpick"){const rc=f.ref||"patterns";const r=byId(rc,v);if(!r)return"";v=`<a href="#" data-act="open" data-col="${rc}" data-id="${r.id}">${esc(title(rc,r))}</a>`}
+    if(f.t==="ref"||f.t==="patpick"){const rc=f.ref||"patterns";const r=byId(rc,v);if(!r){if(f.t!=="patpick"||!v)return"";v=esc(v)}else v=`<a href="#" data-act="open" data-col="${rc}" data-id="${r.id}">${esc(title(rc,r))}</a>`}
     else if(f.t==="url")v=`<a href="${esc(v)}" target="_blank" rel="noopener">${esc(v.replace(/^https?:\/\/(www\.)?/,"").slice(0,48))}</a>`;
     else if(f.t==="rating")v=`<span style="font-family:var(--mono)">${"●".repeat(v)}${"○".repeat(5-v)}</span>`;
     else v=esc(v);
@@ -808,7 +808,7 @@ function fieldHTML(f,v){const id="f-"+f.k;
    case"textarea":return wrap(`<textarea id="${id}" name="${f.k}" placeholder="${esc(f.ph||"")}">${esc(v)}</textarea>`);
    case"select":return wrap(`<select id="${id}" name="${f.k}">${f.o.map(o=>`<option ${o===(v??f.o[0])?"selected":""} value="${esc(o)}">${esc(o||"—")}</option>`).join("")}</select>`);
    case"datalist":return wrap(`<input id="${id}" name="${f.k}" list="${f.o===GARMENTS?"dl-gar":"dl-fab"}" value="${esc(v)}" autocomplete="off">`);
-   case"patpick":{const p=v&&byId("patterns",v);return wrap(`<input id="${id}" name="${f.k}" list="dl-pat" value="${esc(p?patLabel(p):"")}" placeholder="Type to search your ${allPatterns().length} patterns" autocomplete="off">`)}
+   case"patpick":{const p=v&&byId("patterns",v);return wrap(`<input id="${id}" name="${f.k}" list="dl-pat" value="${esc(p?patLabel(p):(v||""))}" placeholder="Search your ${allPatterns().length} patterns, or type e.g. Self-drafted" autocomplete="off">`)}
    case"ref":{const items=[...S[f.ref]].sort((a,b)=>title(f.ref,a).localeCompare(title(f.ref,b)));
      return wrap(`<select id="${id}" name="${f.k}"><option value="">${f.ref==="fabrics"?"Not from stash":"None"}</option>${items.map(r=>`<option value="${r.id}" ${r.id===v?"selected":""}>${esc(title(f.ref,r))}${f.ref==="patterns"&&r.designer?" · "+esc(r.designer):""}</option>`).join("")}</select>`)}
    case"rating":return wrap(`<div class="rating" role="group" aria-label="${esc(f.l)}">${[1,2,3,4,5].map(n=>`<button type="button" data-act="rate" data-v="${n}" aria-pressed="${n<=(v||0)}">${n}</button>`).join("")}</div>`);
@@ -878,7 +878,7 @@ function collect(){const f=$("#ef");const o={...S.form.data};
 async function save(){if(!S.db){toast("Can't save: not signed in");return}
   if(S.form.uploading){toast("Wait for the upload to finish");return}
   const o=collect();const req=SCHEMA[S.form.col].find(s=>s.req);if(req&&!o[req.k]){toast(req.l+" is needed");$("#f-"+req.k)?.focus();return}
-  for(const s of SCHEMA[S.form.col].filter(s=>s.t==="patpick")){if(o[s.k]){const id=await resolvePat(o[s.k]);if(id===null){toast("Pick a pattern from the list, or add it on the Patterns tab first");return}o[s.k]=id}}
+  for(const s of SCHEMA[S.form.col].filter(s=>s.t==="patpick")){if(o[s.k]){const id=await resolvePat(o[s.k]);o[s.k]=id===null?o[s.k]:id}}
   const now=Date.now();o.updatedAt=now;if(!o.createdAt)o.createdAt=now;const id=S.form.id||uid();delete o.id;
   try{await S.db.collection(S.form.col).doc(id).set(o);
     for(const a of S.form.removed){try{await S.assets?.delete(a)}catch(e){}}
