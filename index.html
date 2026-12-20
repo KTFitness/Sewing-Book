@@ -246,6 +246,7 @@ const MEAS_TOP=5;
 const MEAS_OLD=["Height","High bust","Full bust","Under bust","Waist","High hip","Full hip","Nape to waist","Shoulder width","Across back","Arm length","Bicep","Wrist","Inseam","Outseam","Crotch depth (rise)","Thigh","Knee","Calf","Neck"];
 
 const TODO_GROUPS=[
+ ["New","Just added. Tap edit to move each one into a group, or leave it here."],
  ["1 · Decision session","One long session. Come out with no more than 3 makes, each paired with a fabric from the bins. Everything else goes to Later."],
  ["2 · Alterations triage","One long session. Sort the pile into quick (under 30 min), medium and big. Do quick ones until your hard stop; the rest feed the Tuesday and Thursday slots."],
  ["3 · Blocks","Check the t-shirt block first. If it's right, it's the base for resizing your tees and shirts. After this, rotate between blocks, makes and the bigger alterations, with one quick alteration as a warm-up."],
@@ -562,10 +563,11 @@ function home(){
   const active=[...S.makes.filter(m=>["Planned","Cutting","Sewing"].includes(m.status)).map(m=>["makes",m]),...S.alterations.filter(m=>["Planned","In progress"].includes(m.status)).map(m=>["alterations",m])].sort((a,b)=>(b[1].updatedAt||0)-(a[1].updatedAt||0));
   const recent=[...S.inspo].sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).slice(0,6);
   const fin=S.makes.filter(m=>m.status==="Finished").length;
-  const r=rhythm(),tk=todayKey();const nextT=TODO_G.map(g=>S.todos.filter(x=>!x.done&&(x.group||"Later")===g).sort(todoSort)).flat().filter(x=>x.group!=="Watching"&&x.group!=="Later").slice(0,3);
+  const r=rhythm(),tk=todayKey();
   return `<div class="stack" style="gap:20px">
-  <section class="panel stack" style="gap:10px"><div class="row between"><div><div class="eyebrow">Today's slot · ${DAYS.find(d=>d[0]===tk)[1]}</div><h2 style="margin:2px 0 0">${esc(r[tk])}</h2></div><a href="#plan" class="btn small">Plan</a></div>
-    ${nextT.length?`<div class="eyebrow" style="margin-top:4px">Next on the list</div>${nextT.map(x=>`<a class="li" href="#plan"><span class="tx"><div class="t">${esc(x.title)}</div><div class="s">${esc(x.group||"")}</div></span></a>`).join("")}`:""}</section>
+  <section class="panel stack" style="gap:10px"><div class="row between"><div><div class="eyebrow">Today's slot · ${DAYS.find(d=>d[0]===tk)[1]}</div><h2 style="margin:2px 0 0">${esc(r[tk])}</h2></div><a href="#plan" class="btn small">Weekly rhythm</a></div></section>
+  <section class="stack" style="gap:12px"><div class="row between"><h2 style="margin:0">Sewing to-do</h2><button class="btn primary small" data-act="new" data-col="todos">+ To do</button></div>
+    ${S.todos.some(x=>!x.done)?todoGroups(1):`<div class="empty"><b>Nothing on the list</b>Add a sewing to-do and it will sit here.</div>`}</section>
   <section class="panel stack">
     <div><div class="eyebrow">Before you thread up</div><h1>What did I use last time?</h1></div>
     <p class="muted" style="margin:0">Pick the fabric (and garment, if you like). Your past makes with matching fabric show their needles and machine settings.</p>
@@ -988,18 +990,18 @@ function plan(){const seg=S.filters.pseg||"todo";
      <div><button class="btn small" data-act="rhythm">Edit the daily slots</button></div></section>
     <section class="panel stack"><h2>Long sessions</h2><p class="muted" style="margin:0">One or two a week, about 3.5 hours with a hard stop.</p>
      <ol class="steps"><li>The decision session: fabric bins, photos, bags and bucket hats. Come out with 3 makes at most.</li><li>Alterations triage: quick, medium and big. Quick ones feed Tuesday and Thursday.</li><li>The t-shirt block check.</li><li>Then rotate between blocks, makes and the bigger alterations, with one quick alteration as a warm-up.</li></ol></section></div>`}
-  const all=S.todos;const done=all.filter(x=>x.done);
+  return `<div class="stack">${head}${todoGroups()}</div>`}
+function todoGroups(home){const all=S.todos;const done=all.filter(x=>x.done);
   const groups=[...TODO_GROUPS,...[...new Set(all.map(x=>x.group).filter(g=>g&&!TODO_G.includes(g)))].map(g=>[g,""])];
   const showDone=S.show.tdDone;
-  return `<div class="stack">${head}
-  ${groups.map(([g,note])=>{const items=all.filter(x=>!x.done&&(x.group||"Later")===g).sort(todoSort);if(!items.length&&g!=="Later")return "";
+  return `${groups.map(([g,note])=>{const items=all.filter(x=>!x.done&&(x.group||"New")===g).sort(todoSort);if(!items.length&&(home||g!=="Later"))return "";
+    if(home&&(g==="Watching"||g==="Later")){const k="tdg-"+g,open=S.show[k];return `<section class="stack" style="gap:8px"><button class="btn small" data-act="tdgrp" data-v="${esc(k)}">${open?"Hide":"Show"} ${esc(g)} (${items.length})</button>${open?items.map((x,i,arr)=>todoRow(x,i,arr)).join(""):""}</section>`}
     return `<section class="panel stack" style="gap:8px"><div class="row between"><h2 style="margin:0">${esc(g)}</h2><button class="btn small" data-act="new" data-col="todos" data-k="group" data-v="${esc(g)}">+ Add</button></div>
-    ${note?`<p class="muted" style="margin:0;font-size:13px">${esc(note)}</p>`:""}
+    ${note&&!home?`<p class="muted" style="margin:0;font-size:13px">${esc(note)}</p>`:""}
     ${items.length?items.map((x,i,arr)=>todoRow(x,i,arr)).join(""):`<p class="muted" style="margin:0">Nothing parked.</p>`}</section>`}).join("")}
-  ${done.length?`<section class="stack"><button class="btn small" data-act="tdshowdone">${showDone?"Hide":"Show"} done (${done.length})</button>${showDone?done.sort((a,b)=>(b.doneAt||0)-(a.doneAt||0)).map((x,i,arr)=>todoRow(x,i,arr)).join(""):""}</section>`:""}
-  </div>`}
+  ${done.length?`<section class="stack"><button class="btn small" data-act="tdshowdone">${showDone?"Hide":"Show"} done (${done.length})</button>${showDone?done.sort((a,b)=>(b.doneAt||0)-(a.doneAt||0)).map((x,i,arr)=>todoRow(x,i,arr)).join(""):""}</section>`:""}`}
 async function tdSave(id,patch){if(!S.db)return toast("Can't save here");try{await S.db.collection("todos").doc(id).update({...patch,updatedAt:Date.now()})}catch(e){toast("Couldn't save. Try again.")}}
-async function tdMove(id,d){const x=byId("todos",id);if(!x)return;const arr=S.todos.filter(t=>!t.done&&(t.group||"Later")===(x.group||"Later")).sort(todoSort);const i=arr.findIndex(t=>t.id===id),j=i+d;if(j<0||j>=arr.length)return;
+async function tdMove(id,d){const x=byId("todos",id);if(!x)return;const arr=S.todos.filter(t=>!t.done&&(t.group||"New")===(x.group||"New")).sort(todoSort);const i=arr.findIndex(t=>t.id===id),j=i+d;if(j<0||j>=arr.length)return;
   arr.forEach((t,k)=>t._o=k*10);[arr[i]._o,arr[j]._o]=[arr[j]._o,arr[i]._o];for(const t of arr)if(t.order!==t._o)await S.db.collection("todos").doc(t.id).update({order:t._o})}
 function rhythmSheet(){const r=rhythm();openSheet(`<div class="bar"><h2>Daily slots</h2><button class="btn small" data-act="close">Close</button></div>
   <form class="stack" onsubmit="return false">${DAYS.map(([k,l])=>`<div class="f"><label for="rh-${k}">${l}</label><input id="rh-${k}" value="${esc(r[k])}"></div>`).join("")}
@@ -1090,6 +1092,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-act]
   if(a==="tdstep"){const x=byId("todos",b.dataset.id);if(!x)return;const st=stepList(x);const k=+b.dataset.k;st[k].done=!st[k].done;tdSave(x.id,{steps:st.map(z=>(z.done?"✓ ":"")+z.t).join("\n")});return}
   if(a==="tdmove")return tdMove(b.dataset.id,+b.dataset.d);
   if(a==="tdshowdone"){S.show.tdDone=!S.show.tdDone;return render()}
+  if(a==="tdgrp"){S.show[b.dataset.v]=!S.show[b.dataset.v];return render()}
   if(a==="rhythm")return rhythmSheet();
   if(a==="rhsave"||a==="rhreset"){const days={};if(a==="rhsave")DAYS.forEach(([k])=>days[k]=$("#rh-"+k).value.trim()||RHYTHM_DEF[k]);if(S.db)S.db.collection("settings").doc("rhythm").set({days:a==="rhsave"?days:{}});closeSheet();toast("Saved");return}
   if(a==="move")return moveSheet(b.dataset.col,b.dataset.id);
